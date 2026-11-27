@@ -8,11 +8,47 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Sans+Telugu:wght@700&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;background:#0F1424;min-height:100%}
-a{color:#F2A33A}
+
+body{margin:0;background:#0F1424}
+a{color:#F2A33A}a:hover{color:#FFD08A}
 #stage{outline:none}
 #stage:focus-visible{outline:3px solid #F2A33A;outline-offset:4px}
 #stage:fullscreen{border-radius:0 !important;border:0 !important;background:#0F1424}
 #stage:fullscreen #gl{width:100vw !important;height:100vh !important;aspect-ratio:auto !important}
+#gl{touch-action:none;-webkit-user-select:none;user-select:none}
+.touch{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.touch button{-webkit-tap-highlight-color:transparent;opacity:0.88}
+@media (hover:hover) and (pointer:fine){.touch{display:none !important}}
+@media (max-width:760px){
+.pg{padding:8px 10px 32px !important}
+.pg h1{font-size:26px !important;margin-bottom:6px !important}
+.pg .sub{font-size:14px !important;margin-bottom:12px !important}
+#gl{aspect-ratio:3/4 !important}
+#mini{width:84px !important;height:84px !important;right:8px !important;top:88px !important}
+.hscore{left:8px !important;top:88px !important;padding:6px 10px !important}
+.hscore>div:first-child{font-size:17px !important}
+#hud-zone{top:158px !important;left:8px !important;transform:none !important;font-size:11px !important;padding:5px 10px !important}
+#hud-toast{top:196px !important;font-size:13px !important;padding:8px 14px !important;max-width:92%;white-space:normal !important;text-align:center}
+.hbtns{left:8px !important;right:8px !important;top:8px !important;margin:0 !important;flex-direction:row !important;flex-wrap:wrap;max-width:none !important;gap:5px !important;align-items:center !important}
+.hbtns>*{min-height:34px !important;padding:0 10px !important;font-size:12px !important}
+.hmission{bottom:206px !important;font-size:13px !important;padding:6px 14px 6px 8px !important}
+.hmission #hud-mission{font-size:13px !important}
+.hspeed{left:8px !important;bottom:12px !important;font-size:14px !important;padding:6px 10px !important}
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:600px){
+.pg>p,.pg>h1,.pg>.eyebrow,.foot{display:none !important}
+.pg{padding:4px 8px !important}
+#gl{aspect-ratio:auto !important;height:calc(100dvh - 12px) !important}
+#mini{width:100px !important;height:100px !important;right:8px !important;top:8px !important}
+.hscore{left:8px !important;top:8px !important;padding:6px 10px !important}
+.hbtns{top:68px !important;left:8px !important;right:auto !important;transform:none;margin:0 !important;flex-direction:column !important;flex-wrap:nowrap !important;max-width:none !important;gap:4px !important;align-items:flex-start !important}
+.hbtns>*{min-height:30px !important;padding:0 10px !important;font-size:11px !important}
+#hud-zone{top:8px !important;left:50% !important;transform:translateX(-50%) !important;font-size:11px !important;padding:5px 10px !important}
+#hud-toast{top:48px !important}
+.hmission{left:12px !important;bottom:12px !important;transform:none !important;max-width:calc(100% - 230px) !important;font-size:13px !important}
+.hspeed{left:12px !important;bottom:64px !important;font-size:14px !important;padding:6px 10px !important}
+}
+
 </style>
 <script>console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation' );
 /**
@@ -30,29 +66,29 @@ a{color:#F2A33A}
 
 
 
-<section style="max-width:1100px;margin:0 auto;padding:16px 32px 72px;box-sizing:border-box">
-<p style="margin:0 0 8px;color:#F2A33A;font-weight:600;font-size:14px;letter-spacing:0.12em;text-transform:uppercase">Free 3D browser demo</p>
+<section class="pg" style="max-width:1100px;margin:0 auto;padding:16px 32px 72px;box-sizing:border-box">
+<p class="eyebrow" style="margin:0 0 8px;color:#F2A33A;font-weight:600;font-size:14px;letter-spacing:0.12em;text-transform:uppercase">Free 3D browser demo</p>
 <h1 style="margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:44px;line-height:1.1;letter-spacing:-0.01em"><span data-t="pageTitle"></span></h1>
-<p style="margin:0 0 24px;font-size:17px;line-height:1.55;color:#C9C4B8;max-width:680px"><span data-t="pageSub"></span></p>
+<p class="sub" style="margin:0 0 24px;font-size:17px;line-height:1.55;color:#C9C4B8;max-width:680px"><span data-t="pageSub"></span></p>
 
 <div id="stage" tabIndex="0" data-ev-keydown="keyDown" data-ev-keyup="keyUp" data-style="stageStyle">
-<canvas id="gl" role="img" aria-label="3D view behind an auto-rickshaw driving through a stylised Hyderabad street" style="display:block;width:100%;height:auto;aspect-ratio:16/9"></canvas>
-<canvas id="mini" width="300" height="300" aria-hidden="true" style="position:absolute;right:14px;top:14px;width:140px;height:140px;border-radius:14px"></canvas>
+<canvas id="gl" role="img" aria-label="3D view behind an auto-rickshaw driving through a stylised Hyderabad street" data-style="glStyle"></canvas>
+<canvas id="mini" width="300" height="300" aria-hidden="true" style="position:absolute;right:14px;top:14px;width:170px;height:170px;border-radius:14px;box-shadow:0 0 0 2px rgba(244,239,230,0.35)"></canvas>
 
-<div style="position:absolute;left:14px;top:14px;background:rgba(15,20,36,0.75);border-radius:14px;padding:10px 16px;pointer-events:none">
+<div class="hscore" style="position:absolute;left:14px;top:14px;background:rgba(15,20,36,0.75);border-radius:14px;padding:10px 16px;pointer-events:none">
 <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:var(--ac)">₹ <span id="hud-score">0</span></div>
 <div style="font-size:13px;color:#D9D4C8">Deliveries <span id="hud-deliv">0</span></div>
 </div>
 <div id="hud-zone" style="position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(15,20,36,0.75);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;white-space:nowrap;pointer-events:none">Secunderabad</div>
 <div id="hud-toast" style="position:absolute;left:50%;top:62px;transform:translateX(-50%);background:#F4EFE6;color:#0F1424;border-radius:999px;padding:10px 20px;font-size:16px;font-weight:700;white-space:nowrap;opacity:0;pointer-events:none"></div>
-<div style="position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:rgba(15,20,36,0.8);border-radius:999px;padding:8px 20px 8px 10px;pointer-events:none;max-width:90%">
+<div class="hmission" style="position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:rgba(15,20,36,0.8);border-radius:999px;padding:8px 20px 8px 10px;pointer-events:none;max-width:90%">
 <div id="hud-arrow" style="width:36px;height:36px;border-radius:50%;background:#F2A33A;display:flex;align-items:center;justify-content:center;flex:none">
 <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l7 14-7-4-7 4z" fill="#0F1424"></path></svg>
 </div>
 <div id="hud-mission" style="font-size:15px;font-weight:600">Pick up the biryani</div>
 </div>
-<div style="position:absolute;left:14px;bottom:14px;background:rgba(15,20,36,0.75);border-radius:14px;padding:10px 16px;font-weight:700;font-size:18px;pointer-events:none"><span id="hud-speed">0</span> km/h</div>
-<div style="position:absolute;right:14px;top:164px;display:flex;flex-direction:column;gap:8px;align-items:stretch">
+<div class="hspeed" style="position:absolute;left:14px;bottom:14px;background:rgba(15,20,36,0.75);border-radius:14px;padding:10px 16px;font-weight:700;font-size:18px;pointer-events:none"><span id="hud-speed">0</span> km/h</div>
+<div class="hbtns" style="position:absolute;right:14px;top:194px;display:flex;flex-direction:column;gap:8px;align-items:stretch">
 <button data-ev-click="reset" aria-label="Restart game" style="display:flex;align-items:center;justify-content:center;gap:8px;background:rgba(15,20,36,0.85);color:#F4EFE6;border:1px solid #3A4260;border-radius:999px;padding:0 16px;min-height:44px;font-family:'Inter',sans-serif;font-weight:600;font-size:14px;cursor:pointer">
 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#F4EFE6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 105.5-5.5c-1.6 0-3 .7-4 1.8M2.5 2.5v3h3"></path></svg>Restart
 </button>
@@ -60,6 +96,16 @@ a{color:#F2A33A}
 <button data-ev-click="openMenu" aria-label="Change vehicle" style="display:flex;align-items:center;justify-content:center;background:rgba(15,20,36,0.85);color:#F4EFE6;border:1px solid #3A4260;border-radius:999px;padding:0 16px;min-height:44px;font-family:'Inter',sans-serif;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap">Vehicle:&nbsp;<span data-t="vehicleName"></span></button>
 <button data-ev-click="openPlaces" aria-label="Change place" style="display:flex;align-items:center;justify-content:center;background:rgba(15,20,36,0.85);color:#F4EFE6;border:1px solid #3A4260;border-radius:999px;padding:0 16px;min-height:44px;font-family:'Inter',sans-serif;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap">Place:&nbsp;<span data-t="placeShort"></span></button>
 <button data-ev-click="toggleFs" aria-label="Toggle full screen" style="display:flex;align-items:center;justify-content:center;gap:8px;background:rgba(15,20,36,0.85);color:#F4EFE6;border:1px solid #3A4260;border-radius:999px;padding:0 16px;min-height:44px;font-family:'Inter',sans-serif;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#F4EFE6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"></path></svg><span data-t="fsLabel"></span></button>
+<div data-if="showTilt" style="display:contents">
+<button data-ev-click="toggleTilt" aria-label="Toggle tilt steering" style="display:flex;align-items:center;justify-content:center;background:rgba(15,20,36,0.85);color:#F4EFE6;border:1px solid #3A4260;border-radius:999px;padding:0 16px;min-height:44px;font-family:'Inter',sans-serif;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap"><span data-t="tiltLabel"></span></button>
+</div>
+</div>
+
+<div class="touch" style="position:absolute;right:12px;bottom:12px;width:178px;height:178px;border-radius:50%;background:rgba(15,20,36,0.55);border:1px solid rgba(244,239,230,0.25);touch-action:none">
+<button aria-label="Accelerate" data-ev-pointerdown="gasDown" data-ev-pointerup="gasUp" data-ev-pointerleave="gasUp" data-ev-pointercancel="gasUp" style="position:absolute;left:50%;top:6px;transform:translateX(-50%);width:62px;height:62px;border-radius:50%;border:1px solid rgba(244,239,230,0.3);background:var(--ac);color:#F4EFE6;touch-action:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#0F1424" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18l8-8 8 8"></path></svg></button>
+<button aria-label="Brake or reverse" data-ev-pointerdown="brakeDown" data-ev-pointerup="brakeUp" data-ev-pointerleave="brakeUp" data-ev-pointercancel="brakeUp" style="position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:62px;height:62px;border-radius:50%;border:1px solid rgba(244,239,230,0.3);background:rgba(23,28,51,0.92);color:#F4EFE6;touch-action:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#F4EFE6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10l8 8 8-8"></path></svg></button>
+<button aria-label="Steer left" data-ev-pointerdown="leftDown" data-ev-pointerup="leftUp" data-ev-pointerleave="leftUp" data-ev-pointercancel="leftUp" style="position:absolute;left:6px;top:50%;transform:translateY(-50%);width:62px;height:62px;border-radius:50%;border:1px solid rgba(244,239,230,0.3);background:rgba(23,28,51,0.92);color:#F4EFE6;touch-action:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#F4EFE6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 6l-8 8 8 8"></path></svg></button>
+<button aria-label="Steer right" data-ev-pointerdown="rightDown" data-ev-pointerup="rightUp" data-ev-pointerleave="rightUp" data-ev-pointercancel="rightUp" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);width:62px;height:62px;border-radius:50%;border:1px solid rgba(244,239,230,0.3);background:rgba(23,28,51,0.92);color:#F4EFE6;touch-action:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#F4EFE6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6l8 8-8 8"></path></svg></button>
 </div>
 
 <div data-if="showPlaces" style="display:contents">
@@ -103,21 +149,7 @@ a{color:#F2A33A}
 
 <p style="margin:16px 0 0;font-size:14px;color:#9AA1B8;line-height:1.5">Keyboard: W / A / S / D or arrow keys to drive, Space for the handbrake. Click the game once if the keys don't respond. Traffic keeps left, like the real thing. People of all ages and lots of animals (dogs, cats, cows, buffaloes, goats, monkeys, hens, pigeons) walk the pavements and cross when the signal is red for traffic, so don't hit them (-100 for a person, -50 for an animal). Stop at red signals: running one costs ₹50. Use the Vehicle button to switch between cycle, bike, auto, car, bus and truck, and the Place button to travel to another Hyderabad landmark.</p>
 
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;margin-top:20px">
-<div style="display:flex;gap:12px">
-<button aria-label="Steer left" data-ev-pointerdown="leftDown" data-ev-pointerup="leftUp" data-ev-pointerleave="leftUp" data-ev-pointercancel="leftUp" style="width:72px;height:72px;border-radius:20px;border:1px solid #3A4260;background:#171C33;color:#F4EFE6;touch-action:none;cursor:pointer">
-<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#F4EFE6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 5l-9 9 9 9"></path></svg>
-</button>
-<button aria-label="Steer right" data-ev-pointerdown="rightDown" data-ev-pointerup="rightUp" data-ev-pointerleave="rightUp" data-ev-pointercancel="rightUp" style="width:72px;height:72px;border-radius:20px;border:1px solid #3A4260;background:#171C33;color:#F4EFE6;touch-action:none;cursor:pointer">
-<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#F4EFE6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5l9 9-9 9"></path></svg>
-</button>
-</div>
-<div style="display:flex;gap:12px">
-<button aria-label="Brake or reverse" data-ev-pointerdown="brakeDown" data-ev-pointerup="brakeUp" data-ev-pointerleave="brakeUp" data-ev-pointercancel="brakeUp" style="min-width:96px;height:72px;border-radius:20px;border:1px solid #3A4260;background:#171C33;color:#F4EFE6;font-weight:600;font-size:16px;font-family:'Inter',sans-serif;touch-action:none;cursor:pointer"><span style="display:flex;flex-direction:column;align-items:center;gap:4px"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#F4EFE6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l8 8 8-8"></path></svg><span>Brake</span></span></button>
-<button aria-label="Accelerate" data-ev-pointerdown="gasDown" data-ev-pointerup="gasUp" data-ev-pointerleave="gasUp" data-ev-pointercancel="gasUp" style="min-width:96px;height:72px;border-radius:20px;border:0;background:#F2A33A;color:#0F1424;font-weight:600;font-size:16px;font-family:'Inter',sans-serif;touch-action:none;cursor:pointer"><span style="display:flex;flex-direction:column;align-items:center;gap:4px"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#0F1424" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17l8-8 8 8"></path></svg><span>Gas</span></span></button>
-</div>
-</div>
-<p style="margin:24px 0 0;font-size:13px;color:#9AA1B8">Prototype with original low-poly models built in code. Streets, buildings and landmarks are stylised, not real map data.</p>
+<p class="foot" style="margin:24px 0 0;font-size:13px;color:#9AA1B8">Prototype with original low-poly models built in code. Streets, buildings and landmarks are stylised, not real map data.</p>
 </section>
 
 </div>
@@ -253,7 +285,12 @@ class Component extends DCLogic {
 
   componentDidMount() {
     this.alive = true;
-    this.fsHandler = () => this.setState({ fs: !!document.fullscreenElement });
+    this.fsHandler = () => {
+      if (!document.fullscreenElement) { try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) { /* ignore */ } }
+      if (!this.state.fake) this.setState({ fs: !!document.fullscreenElement });
+    };
+    const coarseNow = !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
+    if (coarseNow && window.DeviceOrientationEvent) this.setState({ tiltAvail: true });
     document.addEventListener('fullscreenchange', this.fsHandler);
     this.boot(0);
   }
@@ -262,12 +299,70 @@ class Component extends DCLogic {
     cancelAnimationFrame(this.raf);
     if (this.fsHandler) document.removeEventListener('fullscreenchange', this.fsHandler);
   }
+  enterFullscreen() {
+    if (document.fullscreenElement || this.state.fake) return;
+    const st = document.getElementById('stage');
+    const fake = () => this.setState({ fake: true, fs: true });
+    const lock = () => {
+      try { if (this.coarse && screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); } catch (e) { /* ignore */ }
+    };
+    try {
+      if (st && st.requestFullscreen) {
+        const r = st.requestFullscreen();
+        if (r && r.then) r.then(lock, fake);
+      } else fake();
+    } catch (err) { fake(); }
+  }
+
+  /* ---------- tilt (motion) steering ---------- */
+  async enableTilt() {
+    try {
+      const DO = window.DeviceOrientationEvent;
+      if (!DO) return false;
+      if (typeof DO.requestPermission === 'function') {
+        const r = await DO.requestPermission();
+        if (r !== 'granted') return false;
+      }
+      if (!this.tiltHandler) {
+        this.tiltHandler = (e) => this.onTilt(e);
+        window.addEventListener('deviceorientation', this.tiltHandler);
+      }
+      this.tiltOn = true;
+      this.setState({ tilt: true });
+      return true;
+    } catch (err) { return false; }
+  }
+  disableTilt() {
+    this.tiltOn = false;
+    this.tiltVal = 0;
+    this.setState({ tilt: false });
+  }
+  onTilt(e) {
+    if (e.beta == null || e.gamma == null) return;
+    const b = e.beta * Math.PI / 180, gm = e.gamma * Math.PI / 180;
+    const ux = -Math.cos(b) * Math.sin(gm), uy = Math.sin(b);
+    const ang = (screen.orientation && screen.orientation.angle != null) ? screen.orientation.angle : (window.orientation || 0);
+    const a = ((ang % 360) + 360) % 360;
+    let sx = ux, sy = uy;
+    if (a === 90) { sx = -uy; sy = ux; } else if (a === 270) { sx = uy; sy = -ux; } else if (a === 180) { sx = -ux; sy = -uy; }
+    if (Math.hypot(sx, sy) < 0.35) { this.tiltVal = 0; return; }
+    const deg = -Math.atan2(sx, sy) * 180 / Math.PI;
+    const mag = Math.max(0, Math.min(1, (Math.abs(deg) - 5) / 30));
+    this.tiltVal = deg < 0 ? -mag : mag;
+  }
+
   toggleFullscreen() {
     const st = document.getElementById('stage');
+    const fake = () => this.setState({ fake: true, fs: true });
     try {
-      if (document.fullscreenElement) document.exitFullscreen();
-      else if (st && st.requestFullscreen) { st.requestFullscreen(); st.focus(); }
-    } catch (err) { /* fullscreen not allowed here */ }
+      if (document.fullscreenElement) { document.exitFullscreen(); return; }
+      if (this.state.fake) { this.setState({ fake: false, fs: false }); return; }
+      if (st && st.requestFullscreen) {
+        const r = st.requestFullscreen();
+        if (r && r.catch) r.catch(fake);
+        st.focus();
+      } else fake();
+    } catch (err) { fake(); }
   }
 
   boot(n) {
@@ -693,7 +788,9 @@ class Component extends DCLogic {
 
     const canvas = document.getElementById('gl');
     const renderer = new T.WebGLRenderer({ canvas, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    const coarse = window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
+    this.coarse = coarse;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, coarse ? 1.25 : 1.5));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = T.PCFSoftShadowMap;
     this.renderer = renderer;
@@ -711,7 +808,7 @@ class Component extends DCLogic {
     scene.add(this.hemi);
     this.sun = new T.DirectionalLight('#fff0cf', 1.0);
     this.sun.castShadow = true;
-    this.sun.shadow.mapSize.set(2048, 2048);
+    this.sun.shadow.mapSize.set(this.coarse ? 1024 : 2048, this.coarse ? 1024 : 2048);
     const sc = this.sun.shadow.camera;
     sc.left = -70; sc.right = 70; sc.top = 70; sc.bottom = -70; sc.near = 1; sc.far = 260;
     this.sun.shadow.bias = -0.0006;
@@ -2256,6 +2353,7 @@ class Component extends DCLogic {
     if (cw && ch && (cw !== this.cw || ch !== this.ch)) {
       this.renderer.setSize(cw, ch, false);
       this.camera.aspect = cw / ch;
+      this.camera.fov = cw / ch < 1 ? 78 : 60;
       this.camera.updateProjectionMatrix();
       this.cw = cw; this.ch = ch;
     }
@@ -2341,7 +2439,8 @@ class Component extends DCLogic {
       vf = Math.max(-V.rev, Math.min(V.max, vf));
       if (K.brake) { vf *= (1 - 2.4 * dt); vl *= (1 - 1.2 * dt); }
       else vl *= Math.exp(-8 * dt);
-      const steer = (K.right ? 1 : 0) - (K.left ? 1 : 0);
+      let steer = (K.right ? 1 : 0) - (K.left ? 1 : 0);
+      if (this.tiltOn && !K.left && !K.right && this.tiltVal) steer = this.tiltVal;
       p.steer += (steer - p.steer) * (1 - Math.exp(-10 * dt));
       const rate = V.steer * Math.min(1, Math.abs(vf) / V.sref) * (vf >= 0 ? 1 : -1);
       p.a += steer * rate * dt;
@@ -2552,22 +2651,60 @@ class Component extends DCLogic {
       toast.style.opacity = String(Math.max(0, Math.min(1, g.toast.t)));
     }
   }
+  buildMiniBase() {
+    const w = this.w, { CELL, ROAD, N, HALF, S: BS } = w;
+    const SZ = 300, s = SZ / w.WORLD;
+    const cv = document.createElement('canvas');
+    cv.width = SZ; cv.height = SZ;
+    const c = cv.getContext('2d');
+    c.fillStyle = '#1b2236'; c.fillRect(0, 0, SZ, SZ);
+    const colors = { old: '#b08a5e', mid: '#9a8a70', rich: '#b9a98d', tower: '#5b7fa3', village: '#7f8a5a', garden: '#3f7d46', expo: '#4a4d57', campus: '#4c8a58' };
+    for (let bi = 0; bi < N; bi++) for (let bj = 0; bj < N; bj++) {
+      if (this.isLakeBlock(bi, bj)) continue;
+      const x0 = bi * CELL + HALF, z0 = bj * CELL + HALF;
+      const special = this.place.special[bi + ',' + bj];
+      c.fillStyle = special ? '#e3b45c' : (colors[this.zoneInfo(x0 + BS / 2, z0 + BS / 2).kind] || '#9a8a70');
+      c.fillRect(x0 * s, z0 * s, BS * s, BS * s);
+    }
+    c.fillStyle = '#2b78ad';
+    for (const L of w.lakes) c.fillRect(L.x * s, L.z * s, L.w * s, L.d * s);
+    // roads
+    c.lineCap = 'butt';
+    const seg = (x1, z1, x2, z2) => {
+      c.strokeStyle = '#8c92a3'; c.lineWidth = ROAD * s * 0.9;
+      c.beginPath(); c.moveTo(x1 * s, z1 * s); c.lineTo(x2 * s, z2 * s); c.stroke();
+      c.strokeStyle = 'rgba(244,239,230,0.75)'; c.lineWidth = 1; c.setLineDash([4, 4]);
+      c.beginPath(); c.moveTo(x1 * s, z1 * s); c.lineTo(x2 * s, z2 * s); c.stroke();
+      c.setLineDash([]);
+    };
+    for (let i = 0; i <= N; i++) for (let j = 0; j < N; j++) {
+      if (!this.inLake(i * CELL, (j + 0.5) * CELL, 0)) seg(i * CELL, j * CELL, i * CELL, (j + 1) * CELL);
+      if (!this.inLake((j + 0.5) * CELL, i * CELL, 0)) seg(j * CELL, i * CELL, (j + 1) * CELL, i * CELL);
+    }
+    if (w.bridge) {
+      c.strokeStyle = '#e8edf5'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(w.bridge.x0 * s, (w.bridge.z - ROAD / 2) * s); c.lineTo(w.bridge.x1 * s, (w.bridge.z - ROAD / 2) * s);
+      c.moveTo(w.bridge.x0 * s, (w.bridge.z + ROAD / 2) * s); c.lineTo(w.bridge.x1 * s, (w.bridge.z + ROAD / 2) * s); c.stroke();
+    }
+    this.miniBase = cv; this.miniKey = this.curKey;
+  }
+
   drawMini(time) {
     const cv = document.getElementById('mini');
     if (!cv) return;
     const ctx = cv.getContext('2d');
     const g = this.g, w = this.w, p = g.p, m = g.mission;
     const S = 300, s = S / w.WORLD;
+    if (this.miniKey !== this.curKey || !this.miniBase) this.buildMiniBase();
     ctx.clearRect(0, 0, S, S);
-    ctx.fillStyle = 'rgba(15,20,36,0.82)';
-    ctx.fillRect(0, 0, S, S);
-    ctx.strokeStyle = 'rgba(255,255,255,0.2)'; ctx.lineWidth = 1.5;
-    for (let i = 0; i <= w.N; i++) {
-      ctx.beginPath(); ctx.moveTo(i * w.CELL * s, 0); ctx.lineTo(i * w.CELL * s, S); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(0, i * w.CELL * s); ctx.lineTo(S, i * w.CELL * s); ctx.stroke();
-    }
-    ctx.fillStyle = '#2b78ad';
-    for (const L of w.lakes) ctx.fillRect(L.x * s, L.z * s, L.w * s, L.d * s);
+    ctx.drawImage(this.miniBase, 0, 0);
+    // route line to the current target
+    ctx.save();
+    ctx.setLineDash([6, 6]);
+    ctx.strokeStyle = m.phase === 'pickup' ? 'rgba(43,227,176,0.9)' : 'rgba(242,163,58,0.9)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(p.x * s, p.z * s); ctx.lineTo(m.x * s, m.z * s); ctx.stroke();
+    ctx.restore();
     ctx.fillStyle = '#F2A33A';
     for (const l of w.landmarks) { ctx.beginPath(); ctx.arc(l.x * s, l.z * s, 4, 0, 6.283); ctx.fill(); }
     ctx.strokeStyle = m.phase === 'pickup' ? '#2BE3B0' : '#F2A33A'; ctx.lineWidth = 3;
@@ -2586,10 +2723,14 @@ class Component extends DCLogic {
     const busy = this.state.loading;
     return {
       toggleFs: () => this.toggleFullscreen(),
+      showTilt: !!this.state.tiltAvail,
+      tiltLabel: this.state.tilt ? 'Tilt: On' : 'Tilt: Off',
+      toggleTilt: () => { if (this.tiltOn) this.disableTilt(); else this.enableTilt(); },
+      glStyle: this.state.fake ? 'display:block;width:100%;height:100%' : 'display:block;width:100%;height:auto;aspect-ratio:16/9',
       fsLabel: this.state.fs ? 'Exit full screen' : 'Full screen',
       showPlaces: this.state.menu && this.state.step === 'place',
       showRide: this.state.menu && this.state.step === 'ride',
-      stageStyle: 'position:relative;border-radius:20px;overflow:hidden;border:1px solid ' + P.ac + '55;background:#9CC8F0;--ac:' + P.ac,
+      stageStyle: this.state.fake ? 'position:fixed;left:0;top:0;width:100vw;height:100dvh;z-index:9999;overflow:hidden;border:0;border-radius:0;background:#0F1424;--ac:' + P.ac : 'position:relative;border-radius:20px;overflow:hidden;border:1px solid ' + P.ac + '55;background:#9CC8F0;--ac:' + P.ac,
       pageTitle: 'Drive through ' + P.name + '.',
       pageSub: P.blurb + ' Pick up a hot biryani order and deliver it before it goes cold.',
       placeName: P.name, placeArea: P.area, placeShort: P.short, placeBlurb: P.blurb,
@@ -2627,6 +2768,8 @@ class Component extends DCLogic {
       noGL: this.state.noGL,
       start: () => {
         if (this.state.loading) return;
+        this.enterFullscreen();
+        if (this.state.tiltAvail && !this.tiltAsked) { this.tiltAsked = true; this.enableTilt(); }
         this.started = true;
         this.played = true;
         this.setState({ menu: false });
