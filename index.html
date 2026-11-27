@@ -19,6 +19,7 @@ a{color:#F2A33A}a:hover{color:#FFD08A}
 .touch{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .touch button{-webkit-tap-highlight-color:transparent;opacity:0.88}
 @media (hover:hover) and (pointer:fine){.touch{display:none !important}}
+@media (pointer:coarse){.hornbtn{display:none !important}}
 @media (max-width:760px){
 .pg{padding:8px 10px 32px !important}
 .pg h1{font-size:26px !important;margin-bottom:6px !important}
@@ -34,6 +35,8 @@ a{color:#F2A33A}a:hover{color:#FFD08A}
 .hmission{bottom:206px !important;font-size:13px !important;padding:6px 14px 6px 8px !important}
 .hmission #hud-mission{font-size:13px !important}
 .hspeed{left:8px !important;bottom:12px !important;font-size:14px !important;padding:6px 10px !important}
+.hmusic{left:8px !important;transform:none !important;bottom:54px !important;max-width:calc(100% - 214px) !important;border-radius:18px !important;flex-wrap:wrap;padding:6px 10px !important}
+.hmusic #mus-title{max-width:130px !important}
 }
 @media (pointer:coarse) and (orientation:landscape) and (max-height:600px){
 .pg>p,.pg>h1,.pg>.eyebrow,.foot{display:none !important}
@@ -44,7 +47,8 @@ a{color:#F2A33A}a:hover{color:#FFD08A}
 .hbtns{top:68px !important;left:8px !important;right:auto !important;transform:none;margin:0 !important;flex-direction:column !important;flex-wrap:nowrap !important;max-width:none !important;gap:4px !important;align-items:flex-start !important}
 .hbtns>*{min-height:30px !important;padding:0 10px !important;font-size:11px !important}
 #hud-zone{top:8px !important;left:50% !important;transform:translateX(-50%) !important;font-size:11px !important;padding:5px 10px !important}
-#hud-toast{top:48px !important}
+#hud-toast{top:92px !important}
+.hmusic{left:50% !important;transform:translateX(-50%) !important;bottom:auto !important;top:44px !important}
 .hmission{left:12px !important;bottom:12px !important;transform:none !important;max-width:calc(100% - 230px) !important;font-size:13px !important}
 .hspeed{left:12px !important;bottom:64px !important;font-size:14px !important;padding:6px 10px !important}
 }
@@ -99,6 +103,8 @@ a{color:#F2A33A}a:hover{color:#FFD08A}
 <div data-if="showTilt" style="display:contents">
 <button data-ev-click="toggleTilt" aria-label="Toggle tilt steering" style="display:flex;align-items:center;justify-content:center;background:rgba(15,20,36,0.85);color:#F4EFE6;border:1px solid #3A4260;border-radius:999px;padding:0 16px;min-height:44px;font-family:'Inter',sans-serif;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap"><span data-t="tiltLabel"></span></button>
 </div>
+<button data-ev-click="toggleSfx" aria-label="Toggle vehicle sounds" style="display:flex;align-items:center;justify-content:center;background:rgba(15,20,36,0.85);color:#F4EFE6;border:1px solid #3A4260;border-radius:999px;padding:0 16px;min-height:44px;font-family:'Inter',sans-serif;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap"><span data-t="sfxLabel"></span></button>
+<button class="hornbtn" data-ev-pointerdown="hornDown" data-ev-pointerup="hornUp" data-ev-pointerleave="hornUp" data-ev-pointercancel="hornUp" aria-label="Horn (H)" style="display:flex;align-items:center;justify-content:center;background:rgba(15,20,36,0.85);color:#F4EFE6;border:1px solid #3A4260;border-radius:999px;padding:0 16px;min-height:44px;font-family:'Inter',sans-serif;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;touch-action:none">Horn (H)</button>
 </div>
 
 <div class="touch" style="position:absolute;right:12px;bottom:12px;width:178px;height:178px;border-radius:50%;background:rgba(15,20,36,0.55);border:1px solid rgba(244,239,230,0.25);touch-action:none">
@@ -106,6 +112,19 @@ a{color:#F2A33A}a:hover{color:#FFD08A}
 <button aria-label="Brake or reverse" data-ev-pointerdown="brakeDown" data-ev-pointerup="brakeUp" data-ev-pointerleave="brakeUp" data-ev-pointercancel="brakeUp" style="position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:62px;height:62px;border-radius:50%;border:1px solid rgba(244,239,230,0.3);background:rgba(23,28,51,0.92);color:#F4EFE6;touch-action:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#F4EFE6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10l8 8 8-8"></path></svg></button>
 <button aria-label="Steer left" data-ev-pointerdown="leftDown" data-ev-pointerup="leftUp" data-ev-pointerleave="leftUp" data-ev-pointercancel="leftUp" style="position:absolute;left:6px;top:50%;transform:translateY(-50%);width:62px;height:62px;border-radius:50%;border:1px solid rgba(244,239,230,0.3);background:rgba(23,28,51,0.92);color:#F4EFE6;touch-action:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#F4EFE6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 6l-8 8 8 8"></path></svg></button>
 <button aria-label="Steer right" data-ev-pointerdown="rightDown" data-ev-pointerup="rightUp" data-ev-pointerleave="rightUp" data-ev-pointercancel="rightUp" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);width:62px;height:62px;border-radius:50%;border:1px solid rgba(244,239,230,0.3);background:rgba(23,28,51,0.92);color:#F4EFE6;touch-action:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#F4EFE6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6l8 8-8 8"></path></svg></button>
+</div>
+
+<div data-if="inGame" style="display:contents">
+<div class="hmusic" style="position:absolute;left:50%;bottom:64px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:rgba(15,20,36,0.82);border:1px solid rgba(244,239,230,0.18);border-radius:999px;padding:6px 14px 6px 8px;max-width:92%;box-sizing:border-box">
+<button aria-label="Previous track" data-ev-click="musicPrev" style="width:34px;height:34px;border-radius:50%;border:1px solid #3A4260;background:#171C33;color:#F4EFE6;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex:none;font-size:13px"><span style="font-size:20px;line-height:1;font-weight:700">«</span></button>
+<button aria-label="Play or stop music (M)" data-ev-click="musicToggle" style="width:34px;height:34px;border-radius:50%;border:1px solid #3A4260;background:#171C33;color:#F4EFE6;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex:none;font-size:13px"><span data-t="musicGlyph"></span></button>
+<button aria-label="Next track" data-ev-click="musicNext" style="width:34px;height:34px;border-radius:50%;border:1px solid #3A4260;background:#171C33;color:#F4EFE6;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex:none;font-size:13px"><span style="font-size:20px;line-height:1;font-weight:700">»</span></button>
+<div style="min-width:0;line-height:1.25">
+<div id="mus-title" style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px">Radio</div>
+<div style="font-size:11px;color:#C9C4B8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px"><span id="mus-album"></span> · <a href="https://www.paatalashala.space/" target="_blank" rel="noopener" style="color:var(--ac)">Paatalashala</a></div>
+</div>
+</div>
+<button class="touch" data-ev-pointerdown="hornDown" data-ev-pointerup="hornUp" data-ev-pointerleave="hornUp" data-ev-pointercancel="hornUp" aria-label="Horn" style="position:absolute;right:202px;bottom:26px;width:60px;height:60px;border-radius:50%;border:1px solid rgba(244,239,230,0.3);background:rgba(23,28,51,0.92);color:#F4EFE6;touch-action:none;display:flex;align-items:center;justify-content:center;padding:0;font-family:'Inter',sans-serif;font-weight:700;font-size:12px">Horn</button>
 </div>
 
 <div data-if="showPlaces" style="display:contents">
@@ -270,6 +289,45 @@ class Component extends DCLogic {
     this.placeKey = 'hitec';
     this.curKey = null;
     this.loading = false;
+    this.sfxOn = true;
+    this.musicOn = false;
+    this.alb = 2; this.trk = 0;
+    this.ENG = [
+      { wa: 'square', wb: 'sine', f0: 560, f1: 700, ratioB: 1.5, cut0: 1400, cut1: 1900, gain: 0.35, amDepth: 0.95, am0: 5, am1: 28, onlyMoving: true },
+      { wa: 'sawtooth', wb: 'square', f0: 55, f1: 240, ratioB: 1.5, cut0: 600, cut1: 2600, gain: 0.5, amDepth: 0.1, am0: 40, am1: 90 },
+      { wa: 'square', wb: 'sawtooth', f0: 38, f1: 96, ratioB: 2.0, cut0: 500, cut1: 1100, gain: 0.65, amDepth: 0.6, am0: 5, am1: 20 },
+      { wa: 'sawtooth', wb: 'triangle', f0: 40, f1: 150, ratioB: 2, cut0: 500, cut1: 1500, gain: 0.5, amDepth: 0.12, am0: 30, am1: 60 },
+      { wa: 'sawtooth', wb: 'square', f0: 26, f1: 80, ratioB: 2, cut0: 300, cut1: 700, gain: 0.7, amDepth: 0.3, am0: 6, am1: 16 },
+      { wa: 'sawtooth', wb: 'sawtooth', f0: 22, f1: 70, ratioB: 2.01, cut0: 260, cut1: 650, gain: 0.8, amDepth: 0.35, am0: 5, am1: 14 }
+    ];
+    this.HORN = [
+      { bell: true, tones: [1760, 2349], cut: 6000, gain: 0.22 },
+      { wave: 'sawtooth', tones: [480, 600], cut: 2600, gain: 0.07 },
+      { wave: 'square', tones: [330, 415], cut: 1800, gain: 0.07 },
+      { wave: 'sawtooth', tones: [420, 520], cut: 2000, gain: 0.08 },
+      { wave: 'sawtooth', tones: [175, 220, 262], cut: 1500, gain: 0.1 },
+      { wave: 'sawtooth', tones: [130, 165, 196, 65], cut: 1200, gain: 0.12 }
+    ];
+    this.ALBUMS = [
+      { name: 'Thathayya Tape Recorder', mood: 'Veranda cassette melodies', scale: [0, 2, 4, 7, 9], root: 196, bpm: 78, dens: 0.45, wave: 'triangle', wave2: 'sine', cut: 2400, dec: 1.6, vel: 1.1, crackle: true,
+        drum: { kick: 'x.......x.......', tick: '................', hat: '..x...x...x...x.' },
+        tracks: [{ title: 'Veranda Evenings', seed: 11 }, { title: 'Chai on the Steps', seed: 12, root: 220 }, { title: 'Monsoon Cassette', seed: 13, bpm: 72 }] },
+      { name: 'Campfire Jamming', mood: 'Acoustic melodies', scale: [0, 3, 5, 7, 10], root: 220, bpm: 104, dens: 0.6, wave: 'sawtooth', wave2: 'triangle', cut: 1800, dec: 0.9, vel: 0.9,
+        drum: { kick: '................', tick: '....x.......x...', hat: 'x.x.x.x.x.x.x.x.' },
+        tracks: [{ title: 'Embers and Strings', seed: 21 }, { title: 'Under the Neem Tree', seed: 22, bpm: 96 }, { title: 'Last Light on the Lake', seed: 23, root: 196 }] },
+      { name: 'Auto Janie', mood: 'City auto-ride mass beats', scale: [0, 2, 4, 5, 7, 9, 10], root: 185, bpm: 124, dens: 0.7, wave: 'square', wave2: 'sawtooth', cut: 2200, dec: 0.45, vel: 0.8,
+        drum: { kick: 'x..x..x.x..x..x.', tick: '....x.......x..x', hat: 'x.xxx.xxx.xxx.xx' },
+        tracks: [{ title: 'Signal Green', seed: 31 }, { title: 'Meter Down', seed: 32, bpm: 130 }, { title: 'Charminar Cut-through', seed: 33, root: 207 }] },
+      { name: 'Royal Saloon', mood: 'Old classics, smooth and slow', scale: [0, 2, 4, 6, 7, 9, 11], root: 175, bpm: 92, dens: 0.5, wave: 'triangle', wave2: 'sine', cut: 2000, dec: 1.3, vel: 1.0,
+        drum: { kick: 'x.......x.......', tick: '....x.......x...', hat: '..x...x...x...x.' },
+        tracks: [{ title: 'Hot Towel Waltz', seed: 41 }, { title: 'Velvet Chair', seed: 42, bpm: 86 }, { title: 'Black and White Reel', seed: 43, root: 196 }] },
+      { name: 'Gundamma Gari Gramophone', mood: '70s and 80s evergreens', scale: [0, 2, 3, 5, 7, 9, 10], root: 165, bpm: 100, dens: 0.55, wave: 'sawtooth', wave2: 'triangle', cut: 1500, dec: 1.0, vel: 0.9, crackle: true,
+        drum: { kick: 'x.......x.......', tick: '..x...x...x...x.', hat: '' },
+        tracks: [{ title: 'Needle Drop', seed: 51 }, { title: 'Sunday Matinee', seed: 52, bpm: 94 }, { title: 'Evergreen Lane', seed: 53, root: 185 }] },
+      { name: 'Tractor Anna', mood: 'Paddy-field folk beats', scale: [0, 2, 4, 7, 9], root: 185, bpm: 112, dens: 0.65, wave: 'sawtooth', wave2: 'square', cut: 1900, dec: 0.55, vel: 0.9,
+        drum: { kick: 'x..x..x...x.x...', tick: 'x.xx.x.x..xx.x.x', hat: '' },
+        tracks: [{ title: 'Paddy Field Sunrise', seed: 61 }, { title: 'Bullock Cart Beat', seed: 62, bpm: 120 }, { title: 'Harvest Thappu', seed: 63, root: 208 }] }
+    ];
     this.vi = 2;
     this.V = this.VEH[2];
     this.played = false;
@@ -1709,6 +1767,7 @@ class Component extends DCLogic {
   setVehicle(i) {
     this.vi = i;
     this.V = this.VEH[i];
+    this.audioVehicle();
     if (!this.g || !this.playerBody || !this.vGeo) return;
     this.playerBody.geometry = this.vGeo[i];
     this.g.p.r = this.V.r;
@@ -2336,8 +2395,281 @@ class Component extends DCLogic {
     else if (k === 'arrowleft' || k === 'a') this.keys.left = down;
     else if (k === 'arrowright' || k === 'd') this.keys.right = down;
     else if (k === ' ' || k === 'spacebar') this.keys.brake = down;
+    else if (k === 'h') this.horn(down);
+    else if (down && !e.repeat && k === 'm') this.musicToggle();
+    else if (down && !e.repeat && k === 'n') this.musicNext(1);
+    else if (down && !e.repeat && k === 'b') this.musicNext(-1);
     else hit = false;
     if (hit && e.preventDefault) e.preventDefault();
+  }
+
+  /* ---------- audio: engines, horns and radio ---------- */
+  audioInit() {
+    if (this.au) { if (this.au.ctx.state === 'suspended') this.au.ctx.resume(); return; }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ctx = new AC();
+    const au = { ctx };
+    au.sfx = ctx.createGain(); au.sfx.gain.value = this.sfxOn ? 1 : 0; au.sfx.connect(ctx.destination);
+    au.mus = ctx.createGain(); au.mus.gain.value = 0; au.mus.connect(ctx.destination);
+    const nb = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const d = nb.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    au.noise = nb;
+    // engine voice
+    au.eGain = ctx.createGain(); au.eGain.gain.value = 0;
+    au.eFilt = ctx.createBiquadFilter(); au.eFilt.type = 'lowpass'; au.eFilt.frequency.value = 800;
+    au.am = ctx.createGain(); au.am.gain.value = 1;
+    au.oA = ctx.createOscillator(); au.oB = ctx.createOscillator();
+    au.oA.connect(au.eFilt); au.oB.connect(au.eFilt);
+    au.eFilt.connect(au.am); au.am.connect(au.eGain); au.eGain.connect(au.sfx);
+    au.lfo = ctx.createOscillator(); au.lfoG = ctx.createGain(); au.lfoG.gain.value = 0;
+    au.lfo.connect(au.lfoG); au.lfoG.connect(au.am.gain);
+    au.oA.start(); au.oB.start(); au.lfo.start();
+    // tyre / road hiss and traffic rumble (looped noise)
+    const loop = (type, freq, q) => {
+      const src = ctx.createBufferSource(); src.buffer = nb; src.loop = true;
+      const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
+      const g = ctx.createGain(); g.gain.value = 0;
+      src.connect(f); f.connect(g); g.connect(au.sfx); src.start();
+      return { f, g };
+    };
+    au.road = loop('bandpass', 900, 0.7);
+    au.traffic = loop('lowpass', 320, 0.5);
+    this.au = au;
+    this.hornNext = 6;
+    document.addEventListener('visibilitychange', () => {
+      if (!this.au) return;
+      if (document.hidden) this.au.ctx.suspend(); else this.au.ctx.resume();
+    });
+    this.audioVehicle();
+  }
+
+  audioVehicle() {
+    this.alb = this.vi;
+    this.trk = 0;
+    const au = this.au;
+    if (!au) return;
+    const E = this.ENG[this.vi];
+    au.oA.type = E.wa; au.oB.type = E.wb;
+    au.am.gain.value = 1 - E.amDepth / 2;
+    au.lfoG.gain.value = E.amDepth / 2;
+    if (this.musicOn) this.musicPlay();
+  }
+
+  audioUpdate(dt) {
+    const au = this.au;
+    if (!au) return;
+    const t = au.ctx.currentTime, p = this.g.p, K = this.keys, E = this.ENG[this.vi];
+    const live = this.started && this.sfxOn;
+    const sp = Math.hypot(p.vx, p.vz), r = Math.min(1, sp / this.V.max), thr = K.up ? 1 : 0;
+    const f = E.f0 + (E.f1 - E.f0) * (r * 0.85 + thr * 0.15);
+    au.oA.frequency.setTargetAtTime(f, t, 0.08);
+    au.oB.frequency.setTargetAtTime(f * E.ratioB, t, 0.08);
+    au.eFilt.frequency.setTargetAtTime(E.cut0 + (E.cut1 - E.cut0) * (r * 0.6 + thr * 0.4), t, 0.1);
+    au.lfo.frequency.setTargetAtTime(E.am0 + (E.am1 - E.am0) * r, t, 0.1);
+    const level = E.gain * 0.14 * (E.onlyMoving ? r : 0.55 + 0.3 * r + 0.25 * thr);
+    au.eGain.gain.setTargetAtTime(live ? level : 0, t, 0.08);
+    au.road.f.frequency.setTargetAtTime(700 + r * 1500, t, 0.1);
+    au.road.g.gain.setTargetAtTime(live ? Math.min(0.03, r * r * 0.035) : 0, t, 0.1);
+    let near = 0;
+    for (const c of this.g.cars) if (Math.hypot(c.x - p.x, c.z - p.z) < 45) near++;
+    au.traffic.g.gain.setTargetAtTime(live ? Math.min(0.05, near * 0.007) : 0, t, 0.3);
+    if (live) {
+      this.hornNext -= dt;
+      if (this.hornNext <= 0) {
+        this.hornNext = 5 + Math.random() * 9;
+        if (near > 0) this.playHorn([1, 2, 3, 4, 5][Math.floor(Math.random() * 5)], 0.3, 0.3 + Math.random() * 0.3);
+      }
+    }
+  }
+
+  playHorn(idx, vol, dur) {
+    const au = this.au;
+    if (!au) return null;
+    const ctx = au.ctx, t = ctx.currentTime, H = this.HORN[idx];
+    const g = ctx.createGain();
+    const fl = ctx.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = H.cut;
+    g.connect(au.sfx); fl.connect(g);
+    const oscs = [];
+    if (H.bell) {
+      for (const fr of H.tones) {
+        const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = fr; o.connect(fl); o.start(t); oscs.push(o);
+      }
+      g.gain.setValueAtTime(H.gain * vol, t);
+      g.gain.exponentialRampToValueAtTime(0.0005, t + 1.1);
+      oscs.forEach((o) => o.stop(t + 1.2));
+      return null;
+    }
+    for (const fr of H.tones) {
+      const o = ctx.createOscillator(); o.type = H.wave; o.frequency.value = fr; o.connect(fl); o.start(t); oscs.push(o);
+    }
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(H.gain * vol, t + 0.03);
+    const stop = (when) => {
+      g.gain.cancelScheduledValues(when);
+      g.gain.setValueAtTime(H.gain * vol, when);
+      g.gain.linearRampToValueAtTime(0.0001, when + 0.08);
+      oscs.forEach((o) => o.stop(when + 0.1));
+    };
+    if (dur) { stop(t + dur); return null; }
+    return { stop, t0: t };
+  }
+
+  horn(on) {
+    const au = this.au;
+    if (!au || !this.sfxOn) return;
+    if (au.ctx.state === 'suspended') au.ctx.resume();
+    if (on) {
+      if (this.hornNode) return;
+      const h = this.playHorn(this.vi, 1, 0);
+      if (h) this.hornNode = h;
+      else this.hornNode = { bell: true };
+    } else if (this.hornNode) {
+      const h = this.hornNode;
+      this.hornNode = null;
+      if (h.stop) h.stop(Math.max(au.ctx.currentTime, h.t0 + 0.25));
+    }
+  }
+
+  toggleSfx() {
+    this.sfxOn = !this.sfxOn;
+    if (this.au) this.au.sfx.gain.setTargetAtTime(this.sfxOn ? 1 : 0, this.au.ctx.currentTime, 0.05);
+    this.setState({ sfx: this.sfxOn });
+  }
+
+  /* ---------- radio: an original synthesised album for each vehicle ---------- */
+  rng(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  musicToggle() {
+    if (!this.au) this.audioInit();
+    if (!this.au) return;
+    if (this.musicOn) this.musicStop(); else this.musicPlay();
+  }
+  musicNext(dir) {
+    if (!this.au) this.audioInit();
+    if (!this.au) return;
+    const n = this.ALBUMS[this.alb].tracks.length;
+    this.trk = (this.trk + dir + n) % n;
+    this.musicPlay();
+  }
+  musicPlay() {
+    const au = this.au;
+    if (!au) return;
+    this.musicHalt(true);
+    if (au.ctx.state === 'suspended') au.ctx.resume();
+    const A = this.ALBUMS[this.alb], T = A.tracks[this.trk];
+    const rnd = this.rng(T.seed);
+    const L = A.scale.length, phrase = [[], []];
+    for (let ph = 0; ph < 2; ph++) {
+      let idx = Math.floor(rnd() * 3);
+      for (let s = 0; s < 16; s++) {
+        if (s % 4 === 0 || rnd() < A.dens) {
+          idx = Math.max(0, Math.min(L + 3, idx + Math.floor(rnd() * 5) - 2));
+          phrase[ph][s] = idx;
+        } else phrase[ph][s] = -1;
+      }
+    }
+    phrase[1][15] = -1; phrase[1][12] = 0;
+    const bpm = T.bpm || A.bpm, root = T.root || A.root;
+    this.mTr = { A, T, phrase, root, sd: 60 / bpm / 2, bars: 16, rnd };
+    const ctx = au.ctx, t = ctx.currentTime;
+    // tanpura-style drone
+    const dg = ctx.createGain(); dg.gain.value = 0.045; dg.connect(au.mus);
+    const drones = [];
+    for (const [m, ty] of [[0.5, 'sine'], [0.75, 'sine'], [1.0, 'triangle']]) {
+      const o = ctx.createOscillator(); o.type = ty; o.frequency.value = root * m; o.connect(dg); o.start(t); drones.push(o);
+    }
+    this.mDrone = { drones, dg };
+    au.mus.gain.cancelScheduledValues(t);
+    au.mus.gain.setValueAtTime(au.mus.gain.value, t);
+    au.mus.gain.linearRampToValueAtTime(0.55, t + 0.8);
+    this.mNext = t + 0.15; this.mStep = 0;
+    this.mTimer = setInterval(() => this.musicTick(), 60);
+    this.musicOn = true;
+    this.setState({ musicOn: true });
+  }
+  musicHalt(quick) {
+    const au = this.au;
+    if (this.mTimer) { clearInterval(this.mTimer); this.mTimer = null; }
+    if (au && this.mDrone) {
+      const t = au.ctx.currentTime, dr = this.mDrone;
+      dr.dg.gain.setTargetAtTime(0, t, quick ? 0.05 : 0.2);
+      dr.drones.forEach((o) => { try { o.stop(t + 0.6); } catch (e) { /* already stopped */ } });
+      this.mDrone = null;
+    }
+  }
+  musicStop() {
+    const au = this.au;
+    this.musicHalt(false);
+    if (au) au.mus.gain.setTargetAtTime(0, au.ctx.currentTime, 0.2);
+    this.musicOn = false;
+    this.setState({ musicOn: false });
+  }
+  musicTick() {
+    const au = this.au, tr = this.mTr;
+    if (!au || !tr) return;
+    while (this.mNext < au.ctx.currentTime + 0.25) {
+      this.musicStep(this.mStep, this.mNext);
+      this.mNext += tr.sd; this.mStep++;
+      if (this.mStep >= tr.bars * 16) { this.musicNext(1); return; }
+    }
+  }
+  musicStep(step, t) {
+    const tr = this.mTr, A = tr.A, s = step % 16, bar = Math.floor(step / 16);
+    const ph = (bar % 4) < 2 ? 0 : 1;
+    const n = tr.phrase[ph][s];
+    if (n >= 0) {
+      const L = A.scale.length, semi = A.scale[n % L] + 12 * Math.floor(n / L);
+      this.mPluck(t, tr.root * 2 * Math.pow(2, semi / 12), tr.sd * A.dec * (s % 4 === 0 ? 1.4 : 1), A.vel, A);
+    }
+    if (s === 0 || s === 8) this.mPluck(t, tr.root * 0.5, tr.sd * 3, A.vel * 1.1, { wave: 'sine', wave2: 'triangle', cut: 500, atk: 0.01 });
+    const D = A.drum;
+    if (D.kick[s] === 'x') this.mKick(t);
+    if (D.tick[s] === 'x') this.mNoise(t, 2400, 0.07, 0.25);
+    if (D.hat[s] === 'x') this.mNoise(t, 7000, 0.03, 0.12);
+    if (A.crackle && tr.rnd() < 0.18) this.mNoise(t + tr.rnd() * tr.sd, 3500, 0.012, 0.18);
+  }
+  mPluck(t, f, dur, vel, A) {
+    const ctx = this.au.ctx, g = ctx.createGain(), fl = ctx.createBiquadFilter();
+    fl.type = 'lowpass'; fl.frequency.value = A.cut;
+    const o = ctx.createOscillator(), o2 = ctx.createOscillator();
+    o.type = A.wave; o2.type = A.wave2 || 'sine';
+    o.frequency.value = f; o2.frequency.value = f * 2.004;
+    const g2 = ctx.createGain(); g2.gain.value = 0.35;
+    o.connect(fl); o2.connect(g2); g2.connect(fl); fl.connect(g); g.connect(this.au.mus);
+    const atk = A.atk || 0.008;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vel * 0.18, t + atk);
+    g.gain.exponentialRampToValueAtTime(0.0005, t + atk + Math.max(0.08, dur));
+    o.start(t); o2.start(t);
+    o.stop(t + atk + dur + 0.1); o2.stop(t + atk + dur + 0.1);
+  }
+  mKick(t) {
+    const ctx = this.au.ctx, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(150, t);
+    o.frequency.exponentialRampToValueAtTime(48, t + 0.14);
+    g.gain.setValueAtTime(0.32, t);
+    g.gain.exponentialRampToValueAtTime(0.0005, t + 0.22);
+    o.connect(g); g.connect(this.au.mus);
+    o.start(t); o.stop(t + 0.25);
+  }
+  mNoise(t, freq, dur, vel) {
+    const ctx = this.au.ctx, src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = this.au.noise;
+    f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 1.2;
+    g.gain.setValueAtTime(vel * 0.25, t);
+    g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+    src.connect(f); f.connect(g); g.connect(this.au.mus);
+    src.start(t, Math.random() * 1.5, dur + 0.02);
   }
 
   /* ---------- loop ---------- */
@@ -2376,6 +2708,7 @@ class Component extends DCLogic {
       if (!sg.painted || sa !== sg.sa || sb !== sg.sb) { sg.sa = sa; sg.sb = sb; sg.painted = true; this.paintSig(sg); }
     }
     this.stepPeople(dt);
+    this.audioUpdate(dt);
     g.shake = Math.max(0, g.shake - dt * 6);
     if (g.toast.t > 0) g.toast.t -= dt;
 
@@ -2639,6 +2972,9 @@ class Component extends DCLogic {
     }
     this.setText('hud-mission', line);
     this.setText('hud-speed', String(Math.round(Math.hypot(p.vx, p.vz) * 3.6)));
+    const AL = this.ALBUMS[this.alb];
+    this.setText('mus-title', AL.tracks[this.trk].title);
+    this.setText('mus-album', AL.name);
     const arrow = document.getElementById('hud-arrow');
     if (arrow) {
       const rel = Math.atan2(m.z - p.z, m.x - p.x) - g.cam.a;
@@ -2723,6 +3059,15 @@ class Component extends DCLogic {
     const busy = this.state.loading;
     return {
       toggleFs: () => this.toggleFullscreen(),
+      inGame: !this.state.menu,
+      musicGlyph: this.state.musicOn ? '■' : '▶',
+      musicToggle: () => this.musicToggle(),
+      musicNext: () => this.musicNext(1),
+      musicPrev: () => this.musicNext(-1),
+      hornDown: () => { if (!this.au) this.audioInit(); this.horn(true); },
+      hornUp: () => this.horn(false),
+      toggleSfx: () => this.toggleSfx(),
+      sfxLabel: this.state.sfx === false ? 'Sound: Off' : 'Sound: On',
       showTilt: !!this.state.tiltAvail,
       tiltLabel: this.state.tilt ? 'Tilt: On' : 'Tilt: Off',
       toggleTilt: () => { if (this.tiltOn) this.disableTilt(); else this.enableTilt(); },
@@ -2769,6 +3114,8 @@ class Component extends DCLogic {
       start: () => {
         if (this.state.loading) return;
         this.enterFullscreen();
+        this.audioInit();
+        if (this.au && !this.musicAuto) { this.musicAuto = true; this.musicPlay(); }
         if (this.state.tiltAvail && !this.tiltAsked) { this.tiltAsked = true; this.enableTilt(); }
         this.started = true;
         this.played = true;
