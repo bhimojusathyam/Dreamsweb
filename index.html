@@ -32,7 +32,12 @@ a{color:#F2A33A}a:hover{color:#FFD08A}
 #hud-toast{top:196px !important;font-size:13px !important;padding:8px 14px !important;max-width:92%;white-space:normal !important;text-align:center}
 .hbtns{left:8px !important;right:8px !important;top:8px !important;margin:0 !important;flex-direction:row !important;flex-wrap:wrap;max-width:none !important;gap:5px !important;align-items:center !important}
 .hbtns>*{min-height:34px !important;padding:0 10px !important;font-size:12px !important}
-.hmission{bottom:206px !important;font-size:13px !important;padding:6px 14px 6px 8px !important}
+.hmission{bottom:206px !important;left:8px !important;transform:none !important;max-width:calc(100% - 150px) !important;font-size:13px !important;padding:6px 14px 6px 8px !important}
+.a-enter,.a-run,.a-punch,.a-horn{width:52px !important;height:52px !important}
+.a-enter{right:12px !important;bottom:196px !important}
+.a-run{right:70px !important;bottom:196px !important}
+.a-punch{right:12px !important;bottom:254px !important}
+.a-horn{right:70px !important;bottom:254px !important}
 .hmission #hud-mission{font-size:13px !important}
 .hspeed{left:8px !important;bottom:12px !important;font-size:14px !important;padding:6px 10px !important}
 .hmusic{left:8px !important;transform:none !important;bottom:54px !important;max-width:calc(100% - 214px) !important;border-radius:18px !important;flex-wrap:wrap;padding:6px 10px !important}
@@ -82,6 +87,7 @@ a{color:#F2A33A}a:hover{color:#FFD08A}
 <div class="hscore" style="position:absolute;left:14px;top:14px;background:rgba(15,20,36,0.75);border-radius:14px;padding:10px 16px;pointer-events:none">
 <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:var(--ac)">₹ <span id="hud-score">0</span></div>
 <div style="font-size:13px;color:#D9D4C8">Deliveries <span id="hud-deliv">0</span></div>
+<div id="hud-wanted" style="display:none;font-size:14px;font-weight:700;letter-spacing:1px;margin-top:3px;color:#FF5A5A"></div>
 </div>
 <div id="hud-zone" style="position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(15,20,36,0.75);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;white-space:nowrap;pointer-events:none">Secunderabad</div>
 <div id="hud-toast" style="position:absolute;left:50%;top:62px;transform:translateX(-50%);background:#F4EFE6;color:#0F1424;border-radius:999px;padding:10px 20px;font-size:16px;font-weight:700;white-space:nowrap;opacity:0;pointer-events:none"></div>
@@ -89,7 +95,7 @@ a{color:#F2A33A}a:hover{color:#FFD08A}
 <div id="hud-arrow" style="width:36px;height:36px;border-radius:50%;background:#F2A33A;display:flex;align-items:center;justify-content:center;flex:none">
 <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l7 14-7-4-7 4z" fill="#0F1424"></path></svg>
 </div>
-<div id="hud-mission" style="font-size:15px;font-weight:600">Pick up the biryani</div>
+<div style="min-width:0"><div id="hud-mission" style="font-size:15px;font-weight:600">Pick up the biryani</div><div id="hud-prompt" style="font-size:12px;font-weight:600;color:var(--ac);margin-top:1px"></div></div>
 </div>
 <div class="hspeed" style="position:absolute;left:14px;bottom:14px;background:rgba(15,20,36,0.75);border-radius:14px;padding:10px 16px;font-weight:700;font-size:18px;pointer-events:none"><span id="hud-speed">0</span> km/h</div>
 <div class="hbtns" style="position:absolute;right:14px;top:194px;display:flex;flex-direction:column;gap:8px;align-items:stretch">
@@ -124,7 +130,12 @@ a{color:#F2A33A}a:hover{color:#FFD08A}
 <div style="font-size:11px;color:#C9C4B8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px"><span id="mus-album"></span> · <a href="https://www.paatalashala.space/" target="_blank" rel="noopener" style="color:var(--ac)">Paatalashala</a></div>
 </div>
 </div>
-<button class="touch" data-ev-pointerdown="hornDown" data-ev-pointerup="hornUp" data-ev-pointerleave="hornUp" data-ev-pointercancel="hornUp" aria-label="Horn" style="position:absolute;right:202px;bottom:26px;width:60px;height:60px;border-radius:50%;border:1px solid rgba(244,239,230,0.3);background:rgba(23,28,51,0.92);color:#F4EFE6;touch-action:none;display:flex;align-items:center;justify-content:center;padding:0;font-family:'Inter',sans-serif;font-weight:700;font-size:12px">Horn</button>
+<button class="touch a-horn" data-ev-pointerdown="hornDown" data-ev-pointerup="hornUp" data-ev-pointerleave="hornUp" data-ev-pointercancel="hornUp" aria-label="Horn" style="position:absolute;right:202px;bottom:26px;width:60px;height:60px;border-radius:50%;border:1px solid rgba(244,239,230,0.3);background:rgba(23,28,51,0.92);color:#F4EFE6;touch-action:none;display:flex;align-items:center;justify-content:center;padding:0;font-family:'Inter',sans-serif;font-weight:700;font-size:12px">Horn</button>
+<button class="touch a-enter" data-ev-pointerdown="enterDown" aria-label="Enter or exit vehicle" style="position:absolute;right:202px;bottom:94px;width:60px;height:60px;border-radius:50%;border:1px solid rgba(244,239,230,0.3);background:rgba(23,28,51,0.92);color:#F4EFE6;touch-action:none;display:flex;align-items:center;justify-content:center;padding:0;font-family:'Inter',sans-serif;font-weight:700;font-size:12px"><span data-t="enterLabel"></span></button>
+<div data-if="onFoot" style="display:contents">
+<button class="touch a-punch" data-ev-pointerdown="punchDown" aria-label="Punch" style="position:absolute;right:268px;bottom:26px;width:60px;height:60px;border-radius:50%;border:1px solid rgba(244,239,230,0.3);background:rgba(23,28,51,0.92);color:#F4EFE6;touch-action:none;display:flex;align-items:center;justify-content:center;padding:0;font-family:'Inter',sans-serif;font-weight:700;font-size:12px">Punch</button>
+<button class="touch a-run" data-ev-pointerdown="runDown" data-ev-pointerup="runUp" data-ev-pointerleave="runUp" data-ev-pointercancel="runUp" aria-label="Run" style="position:absolute;right:268px;bottom:94px;width:60px;height:60px;border-radius:50%;border:1px solid rgba(244,239,230,0.3);background:rgba(23,28,51,0.92);color:#F4EFE6;touch-action:none;display:flex;align-items:center;justify-content:center;padding:0;font-family:'Inter',sans-serif;font-weight:700;font-size:12px">Run</button>
+</div>
 </div>
 
 <div data-if="showPlaces" style="display:contents">
@@ -332,7 +343,8 @@ class Component extends DCLogic {
     this.V = this.VEH[2];
     this.played = false;
     this.simT = 0;
-    this.keys = { up: false, down: false, left: false, right: false, brake: false };
+    this.keys = { up: false, down: false, left: false, right: false, brake: false, run: false };
+    this.FOOT = { name: 'On foot', max: 6.8, walk: 3.0, r: 0.5, dist: 5.4, camH: 2.7, roll: 0 };
     this.started = false;
     this.g = null;
     this.raf = 0;
@@ -1068,21 +1080,42 @@ class Component extends DCLogic {
         tries++;
       } while (tries < 20 && Math.hypot(i * CELL - SPX, j * CELL - SPZ) < 70);
       const frac = Math.random() * 0.8;
-      let geo, rad, spd, hl;
+      let geo, rad, spd, hl, vk;
       const r = k % 12;
-      if (r < 3) { geo = hatchGeos[k % hatchGeos.length]; rad = 1.8; hl = 1.9; spd = 8 + Math.random() * 4; }
-      else if (r === 3) { geo = taxiGeo; rad = 1.8; hl = 1.9; spd = 8 + Math.random() * 3; }
-      else if (r < 6) { geo = (k % 2 ? geoAutoY : geoAutoG); rad = 1.5; hl = 1.5; spd = 7 + Math.random() * 3; }
-      else if (r < 8) { geo = bikeGeos[k % bikeGeos.length]; rad = 1.0; hl = 1.0; spd = 10 + Math.random() * 4; }
-      else if (r === 8) { geo = cycleGeos[k % cycleGeos.length]; rad = 0.9; hl = 0.9; spd = 4 + Math.random() * 1.5; }
-      else if (r === 9) { geo = pickupGeos[k % pickupGeos.length]; rad = 2.2; hl = 2.5; spd = 7 + Math.random() * 2; }
-      else if (r === 10) { geo = busGeos[k % busGeos.length]; rad = 3.2; hl = 4.5; spd = 6.5; }
-      else { geo = truckGeos[k % truckGeos.length]; rad = 2.8; hl = 4.2; spd = 6.5; }
+      if (r < 3) { vk = 3; geo = hatchGeos[k % hatchGeos.length]; rad = 1.8; hl = 1.9; spd = 8 + Math.random() * 4; }
+      else if (r === 3) { vk = 3; geo = taxiGeo; rad = 1.8; hl = 1.9; spd = 8 + Math.random() * 3; }
+      else if (r < 6) { vk = 2; geo = (k % 2 ? geoAutoY : geoAutoG); rad = 1.5; hl = 1.5; spd = 7 + Math.random() * 3; }
+      else if (r < 8) { vk = 1; geo = bikeGeos[k % bikeGeos.length]; rad = 1.0; hl = 1.0; spd = 10 + Math.random() * 4; }
+      else if (r === 8) { vk = 0; geo = cycleGeos[k % cycleGeos.length]; rad = 0.9; hl = 0.9; spd = 4 + Math.random() * 1.5; }
+      else if (r === 9) { vk = 5; geo = pickupGeos[k % pickupGeos.length]; rad = 2.2; hl = 2.5; spd = 7 + Math.random() * 2; }
+      else if (r === 10) { vk = 4; geo = busGeos[k % busGeos.length]; rad = 3.2; hl = 4.5; spd = 6.5; }
+      else { vk = 5; geo = truckGeos[k % truckGeos.length]; rad = 2.8; hl = 4.2; spd = 6.5; }
       const mesh = new T.Mesh(geo, this.matCar);
       mesh.castShadow = true;
       scene.add(mesh);
-      g.cars.push({ i, j, ti: i + d[0], tj: j + d[1], cx: i * CELL + d[0] * frac * CELL, cz: j * CELL + d[1] * frac * CELL, dx: d[0], dz: d[1], sp: spd, rad, hl, x: 0, z: 0, a: 0, mesh });
+      g.cars.push({ i, j, ti: i + d[0], tj: j + d[1], cx: i * CELL + d[0] * frac * CELL, cz: j * CELL + d[1] * frac * CELL, dx: d[0], dz: d[1], sp: spd, rad, hl, vk, x: 0, z: 0, a: 0, mesh });
     }
+    // police pool
+    g.cops = [];
+    const copGeo = this.modelHatch('#E9EDF3');
+    for (let k = 0; k < 6; k++) {
+      const mesh = new T.Mesh(copGeo, this.matCar);
+      mesh.castShadow = true;
+      const la = new T.Mesh(new T.BoxGeometry(0.5, 0.14, 0.34), new T.MeshBasicMaterial({ color: '#401010' }));
+      const lb = new T.Mesh(new T.BoxGeometry(0.5, 0.14, 0.34), new T.MeshBasicMaterial({ color: '#101840' }));
+      la.position.set(-0.3, 1.7, 0.05); lb.position.set(0.3, 1.7, 0.05);
+      mesh.add(la); mesh.add(lb);
+      scene.add(mesh);
+      const c = { k, on: k < 2, mode: 'patrol', sp: 10, rad: 1.8, hl: 1.9, vk: 3, i: 0, j: 0, ti: 0, tj: 0, cx: 0, cz: 0, dx: 1, dz: 0, x: 0, z: 0, a: 0, stuck: 0, mesh, lights: [la, lb] };
+      mesh.visible = c.on;
+      g.cops.push(c);
+      this.respawnCar(c, 80);
+    }
+    g.all = g.cars.concat(g.cops);
+    g.onFoot = false; g.parked = null; g.heat = 0; g.stars = 0; g.bust = 0; g.evade = 0; g.copD = 1e9; g.punch = 0; g.punchCool = 0;
+    this.avatar = this.makeAgent('person', this.pModels[0]);
+    this.avatar.g.visible = false; this.avatar.y = 0;
+    if (this.state && this.state.onFoot) this.setState({ onFoot: false });
 
     // mission marker
     this.markMat = new T.MeshBasicMaterial({ color: '#2BE3B0', transparent: true, opacity: 0.35, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, fog: false });
@@ -1767,6 +1800,12 @@ class Component extends DCLogic {
   setVehicle(i) {
     this.vi = i;
     this.V = this.VEH[i];
+    if (this.g && this.g.onFoot) {
+      if (this.g.parked) { this.scene.remove(this.g.parked.mesh); this.g.parked = null; }
+      this.g.onFoot = false;
+      if (this.avatar) this.avatar.g.visible = false;
+      this.setState({ onFoot: false });
+    }
     this.audioVehicle();
     if (!this.g || !this.playerBody || !this.vGeo) return;
     this.playerBody.geometry = this.vGeo[i];
@@ -2202,6 +2241,7 @@ class Component extends DCLogic {
       const m = new T.Mesh(model.geo, this.matV);
       g.add(m); a.bm = m;
     }
+    g.rotation.order = 'YXZ';
     g.scale.setScalar(model.scale);
     const k = 0.92 + Math.random() * 0.18;
     a.speed = model.speed * k;
@@ -2273,6 +2313,7 @@ class Component extends DCLogic {
     for (const a of this.agents) {
       if (a.cool > 0) a.cool -= dt;
       let moving = false;
+      if (a.ko > 0) a.ko -= dt;
       if (a.hurt > 0) a.hurt -= dt;
       else if (a.state === 'idle') {
         a.t -= dt;
@@ -2312,8 +2353,9 @@ class Component extends DCLogic {
         y = SL * Math.max(0, Math.min(1, (off - (H - 0.3)) / 0.6));
       }
       const bob = moving ? Math.abs(Math.sin(a.phase)) * 0.05 : 0;
-      const hop = a.hurt > 0 ? Math.abs(Math.sin(time * 9)) * 0.25 : 0;
-      a.g.position.set(a.x, y + bob + hop, a.z);
+      const hop = a.hurt > 0 && !(a.ko > 0) ? Math.abs(Math.sin(time * 9)) * 0.25 : 0;
+      a.g.position.set(a.x, y + bob + hop + (a.ko > 0 ? 0.2 : 0), a.z);
+      a.g.rotation.x = a.ko > 0 ? -1.45 : 0;
       if (a.legs) {
         const sw = moving ? Math.sin(a.phase) * 0.7 : 0;
         a.legs[0].rotation.x = sw;
@@ -2344,8 +2386,307 @@ class Component extends DCLogic {
         g.shake = Math.max(g.shake, 0.8);
         p.vx *= 0.35; p.vz *= 0.35;
         this.say(a.type === 'person' ? 'Careful! Pedestrian -100' : 'Watch the animals! -50');
+        if (a.type === 'person') this.crime(0.4, 'Hit and run');
       }
     }
+  }
+
+  /* ---------- on foot, carjacking, wanted level and police ---------- */
+  mount(i, x, z, a) {
+    const g = this.g, p = g.p;
+    g.onFoot = false;
+    if (this.avatar) this.avatar.g.visible = false;
+    if (this.g.parked && x === undefined) { this.scene.remove(this.g.parked.mesh); this.g.parked = null; }
+    this.vi = i;
+    this.V = this.VEH[i];
+    if (x !== undefined) { p.x = x; p.z = z; p.a = a; }
+    p.r = this.V.r; p.vx = 0; p.vz = 0;
+    if (this.playerBody && this.vGeo) this.playerBody.geometry = this.vGeo[i];
+    this.audioVehicle();
+    this.setState({ onFoot: false });
+  }
+
+  exitVehicle() {
+    const g = this.g, p = g.p;
+    if (Math.hypot(p.vx, p.vz) > 7) { this.say('Slow down to get out!'); return; }
+    if (g.parked) this.scene.remove(g.parked.mesh);
+    const mesh = new THREE.Mesh(this.vGeo[this.vi], this.matCar);
+    mesh.castShadow = true;
+    mesh.position.set(p.x, 0, p.z);
+    mesh.rotation.y = Math.PI / 2 - p.a;
+    this.scene.add(mesh);
+    g.parked = { vi: this.vi, x: p.x, z: p.z, a: p.a, mesh };
+    const off = this.V.r + 1.3;
+    p.x += Math.sin(p.a) * off; p.z -= Math.cos(p.a) * off;
+    g.onFoot = true;
+    this.V = this.FOOT;
+    p.r = this.FOOT.r; p.vx = 0; p.vz = 0;
+    this.avatar.g.visible = true;
+    this.horn(false);
+    this.say('On foot: E enter a car, F punch, Shift run');
+    this.setState({ onFoot: true });
+  }
+
+  nearVehicle() {
+    const g = this.g, p = g.p;
+    let best = null, bd = 3.4;
+    if (g.parked) {
+      const d = Math.hypot(g.parked.x - p.x, g.parked.z - p.z) - 0.9;
+      if (d < bd) { bd = d; best = { kind: 'own' }; }
+    }
+    for (const c of g.cars) {
+      const d = Math.hypot(c.x - p.x, c.z - p.z) - c.rad * 0.5;
+      if (d < bd) { bd = d; best = { kind: 'car', car: c }; }
+    }
+    return best;
+  }
+
+  toggleEnter() {
+    const g = this.g;
+    if (!g || !this.started) return;
+    if (!g.onFoot) { this.exitVehicle(); return; }
+    const t = this.nearVehicle();
+    if (!t) { this.say('No vehicle nearby'); return; }
+    if (t.kind === 'own') {
+      const pk = g.parked;
+      this.scene.remove(pk.mesh);
+      g.parked = null;
+      this.mount(pk.vi, pk.x, pk.z, pk.a);
+      this.say('Back in your ' + this.VEH[pk.vi].name);
+      return;
+    }
+    this.carjack(t.car);
+  }
+
+  respawnCar(c, minD) {
+    const w = this.w, p = this.g.p, C = w.CELL;
+    let s, i, j, d, tries = 0;
+    do {
+      s = w.inter[Math.floor(Math.random() * w.inter.length)];
+      i = Math.round(s.x / C); j = Math.round(s.z / C);
+      const opts = this.neighbors(i, j);
+      d = opts[Math.floor(Math.random() * opts.length)];
+      tries++;
+    } while ((!d || Math.hypot(s.x - p.x, s.z - p.z) < minD) && tries < 40);
+    if (!d) return;
+    const fr = Math.random() * 0.8;
+    Object.assign(c, { i, j, ti: i + d[0], tj: j + d[1], cx: i * C + d[0] * fr * C, cz: j * C + d[1] * fr * C, dx: d[0], dz: d[1], stuck: 0 });
+  }
+
+  carjack(c) {
+    const g = this.g;
+    let victim = null, bd = 1e9;
+    for (const a of this.agents) {
+      if (a.type !== 'person') continue;
+      const d = Math.hypot(a.x - c.x, a.z - c.z);
+      if (d < bd) { bd = d; victim = a; }
+    }
+    if (victim) {
+      victim.x = c.x + Math.sin(c.a) * 2.4; victim.z = c.z - Math.cos(c.a) * 2.4;
+      victim.hurt = 3; victim.state = 'idle'; victim.t = 3; victim.cool = 6;
+    }
+    this.mount(c.vk, c.x, c.z, c.a);
+    this.respawnCar(c, 90);
+    this.crime(1, 'Carjacking');
+    this.say('You took a ' + this.VEH[c.vk].name + '!');
+  }
+
+  punch() {
+    const g = this.g;
+    if (!g || !this.started || !g.onFoot || g.punchCool > 0) return;
+    g.punchCool = 0.45; g.punch = 0.3;
+    this.sfxThump(0.5);
+    const p = g.p;
+    let best = null, bd = 2.4;
+    for (const a of this.agents) {
+      if (a.type !== 'person' || a.ko > 0 || !a.g.visible) continue;
+      const dx = a.x - p.x, dz = a.z - p.z, d = Math.hypot(dx, dz);
+      if (d > bd) continue;
+      if ((dx * Math.cos(p.a) + dz * Math.sin(p.a)) / (d || 1) < 0.25) continue;
+      bd = d; best = a;
+    }
+    if (best) {
+      best.ko = 3.5; best.hurt = 3.5; best.cool = 6; best.state = 'idle'; best.t = 4;
+      best.x += Math.cos(p.a) * 0.6; best.z += Math.sin(p.a) * 0.6;
+      const loot = 10 + Math.floor(Math.random() * 50);
+      g.score += loot;
+      this.sfxThump(1);
+      this.say('Knocked out! +₹' + loot);
+      this.crime(0.45, 'Assault');
+    }
+  }
+
+  crime(amt, why) {
+    const g = this.g, p = g.p;
+    let seen = false;
+    for (const a of this.agents) {
+      if (a.type === 'person' && !(a.hurt > 0) && a.g.visible && Math.hypot(a.x - p.x, a.z - p.z) < 26) { seen = true; break; }
+    }
+    if (!seen) for (const c of g.cops) if (c.on && Math.hypot(c.x - p.x, c.z - p.z) < 80) { seen = true; break; }
+    if (!seen) return;
+    const before = g.heat > 0.001 ? Math.ceil(g.heat - 1e-6) : 0;
+    g.heat = Math.min(5, g.heat + amt);
+    g.evade = 0;
+    const now = Math.ceil(g.heat - 1e-6);
+    if (now > before) this.say(why + '! Wanted ' + '★'.repeat(now));
+  }
+
+  stepWanted(dt) {
+    const g = this.g, p = g.p;
+    g.punchCool = Math.max(0, (g.punchCool || 0) - dt);
+    g.punch = Math.max(0, (g.punch || 0) - dt);
+    g.ramCool = Math.max(0, (g.ramCool || 0) - dt);
+    const stars = g.heat > 0.001 ? Math.min(5, Math.ceil(g.heat - 1e-6)) : 0;
+    g.stars = stars;
+    const want = stars > 0 ? Math.min(6, stars + 1) : 2;
+    let active = 0, nearest = 1e9;
+    for (const c of g.cops) if (c.on) active++;
+    for (const c of g.cops) {
+      if (c.on) this.copFx(c, this.simT);
+      const d = Math.hypot(c.x - p.x, c.z - p.z);
+      if (stars > 0) {
+        if (!c.on && active < want) { this.respawnCar(c, 110); c.on = true; c.mesh.visible = true; active++; }
+        if (c.on) c.mode = 'chase';
+      } else if (c.on) {
+        c.mode = 'patrol';
+        if (active > 2 && d > 130) { c.on = false; c.mesh.visible = false; active--; }
+      }
+      if (c.on) {
+        c.sp = c.mode === 'chase' ? 15 + stars * 2.4 : 10;
+        if (c.mode === 'chase') nearest = Math.min(nearest, d);
+      }
+    }
+    g.copD = nearest;
+    if (stars > 0) {
+      if (nearest > 70) g.evade += dt; else g.evade = 0;
+      if (g.evade > 3) g.heat = Math.max(0, g.heat - dt * 0.13);
+      if (nearest < (g.onFoot ? 12 : 7) && Math.hypot(p.vx, p.vz) < 5) g.bust += dt; else g.bust = Math.max(0, g.bust - dt * 1.5);
+      if (g.bust > 2.2) this.busted();
+    } else g.bust = 0;
+    this.sirenUpdate();
+  }
+
+  busted() {
+    const g = this.g, w = this.w;
+    if (g.parked) { this.scene.remove(g.parked.mesh); g.parked = null; }
+    const fine = Math.min(g.score, 150);
+    g.score -= fine;
+    g.heat = 0; g.bust = 0; g.evade = 0; g.stars = 0;
+    const K = this.keys;
+    K.up = K.down = K.left = K.right = K.brake = K.run = false;
+    this.mount(this.vi, this.place.sp[0] * w.CELL, this.place.sp[1] * w.CELL, 0);
+    g.cam.a = 0;
+    for (const c of g.cops) if (c.on) { c.mode = 'patrol'; this.respawnCar(c, 150); }
+    this.say('BUSTED! Fined ₹' + fine);
+    g.toast.t = 5;
+  }
+
+  resetCrime() {
+    const g = this.g;
+    if (!g || !g.cops) return;
+    if (g.parked) { this.scene.remove(g.parked.mesh); g.parked = null; }
+    if (g.onFoot) this.mount(this.vi);
+    g.heat = 0; g.stars = 0; g.bust = 0; g.evade = 0; g.copD = 1e9; g.punch = 0; g.punchCool = 0;
+    for (const a of this.agents) { a.ko = 0; a.g.rotation.x = 0; }
+    for (const c of g.cops) {
+      c.on = c.k < 2; c.mode = 'patrol'; c.mesh.visible = c.on;
+      this.respawnCar(c, 80);
+    }
+  }
+
+  copFx(c, time) {
+    const chase = c.mode === 'chase';
+    const ph = Math.floor(time * 5 + c.k) % 2 === 0;
+    c.lights[0].material.color.set(chase ? (ph ? '#FF2A2A' : '#400808') : '#401010');
+    c.lights[1].material.color.set(chase ? (ph ? '#0A1850' : '#3A6BFF') : '#101840');
+  }
+
+  animAvatar(dt) {
+    const g = this.g, p = g.p, a = this.avatar, spd = Math.hypot(p.vx, p.vz);
+    a.phase += dt * (3 + spd * 1.3);
+    const w = this.w, C = w.CELL, H = w.HALF - 0.3;
+    const ox = Math.abs(p.x - Math.round(p.x / C) * C), oz = Math.abs(p.z - Math.round(p.z / C) * C);
+    const ty = (ox < H || oz < H) ? 0 : w.SLAB;
+    a.y += (ty - a.y) * Math.min(1, dt * 14);
+    a.g.position.set(p.x, a.y + Math.abs(Math.sin(a.phase)) * 0.05 * Math.min(1, spd / 3), p.z);
+    a.g.rotation.y = Math.PI / 2 - p.a;
+    const sw = Math.sin(a.phase) * Math.min(0.95, spd * 0.28);
+    a.legs[0].rotation.x = sw; a.legs[1].rotation.x = -sw;
+    a.arms[0].rotation.x = -sw * 0.8;
+    a.arms[1].rotation.x = g.punch > 0 ? -1.7 * Math.sin((g.punch / 0.3) * Math.PI) : sw * 0.8;
+  }
+
+  sfxThump(v) {
+    const au = this.au;
+    if (!au || !this.sfxOn) return;
+    const ctx = au.ctx, t = ctx.currentTime;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(160, t);
+    o.frequency.exponentialRampToValueAtTime(45, t + 0.12);
+    g.gain.setValueAtTime(0.35 * v, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+    o.connect(g); g.connect(au.sfx); o.start(t); o.stop(t + 0.2);
+    const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g2 = ctx.createGain();
+    src.buffer = au.noise; f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = 0.8;
+    g2.gain.setValueAtTime(0.25 * v, t);
+    g2.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+    src.connect(f); f.connect(g2); g2.connect(au.sfx);
+    src.start(t, Math.random(), 0.12);
+  }
+
+  footMove(dt) {
+    const g = this.g, p = g.p, K = this.keys, w = this.w, F = this.FOOT;
+    let turn = (K.right ? 1 : 0) - (K.left ? 1 : 0);
+    if (this.tiltOn && !K.left && !K.right && this.tiltVal) turn = this.tiltVal;
+    p.steer += (turn - p.steer) * (1 - Math.exp(-10 * dt));
+    p.a += turn * 2.6 * dt;
+    const fx = Math.cos(p.a), fz = Math.sin(p.a);
+    let vf = p.vx * fx + p.vz * fz;
+    const tgt = K.up ? (K.run ? F.max : F.walk) : (K.down ? -1.8 : 0);
+    vf += (tgt - vf) * (1 - Math.exp(-9 * dt));
+    p.vx = fx * vf; p.vz = fz * vf;
+    p.x += p.vx * dt; p.z += p.vz * dt;
+    for (const s of w.solids) {
+      if (Math.abs(s.x + s.w / 2 - p.x) > s.w / 2 + 3 || Math.abs(s.z + s.d / 2 - p.z) > s.d / 2 + 3) continue;
+      const qx = Math.max(s.x, Math.min(p.x, s.x + s.w)), qz = Math.max(s.z, Math.min(p.z, s.z + s.d));
+      const dx = p.x - qx, dz = p.z - qz, d = Math.hypot(dx, dz);
+      if (d < p.r) {
+        if (d > 0.001) { p.x += dx / d * (p.r - d); p.z += dz / d * (p.r - d); }
+        else {
+          const l = p.x - s.x, r2 = s.x + s.w - p.x, t2 = p.z - s.z, b = s.z + s.d - p.z, m = Math.min(l, r2, t2, b);
+          if (m === l) p.x = s.x - p.r; else if (m === r2) p.x = s.x + s.w + p.r; else if (m === t2) p.z = s.z - p.r; else p.z = s.z + s.d + p.r;
+        }
+        p.vx *= 0.5; p.vz *= 0.5;
+      }
+    }
+    const lo = -20, hi = w.WORLD + 20;
+    p.x = Math.max(lo, Math.min(hi, p.x)); p.z = Math.max(lo, Math.min(hi, p.z));
+    for (const c of g.all) {
+      if (c.on === false) continue;
+      const dx = p.x - c.x, dz = p.z - c.z, d = Math.hypot(dx, dz), R = p.r + c.rad * 0.8;
+      if (d < R && d > 0.001) { p.x += dx / d * (R - d); p.z += dz / d * (R - d); }
+    }
+    if (g.parked) {
+      const dx = p.x - g.parked.x, dz = p.z - g.parked.z, d = Math.hypot(dx, dz), R = p.r + this.VEH[g.parked.vi].r * 0.8;
+      if (d < R && d > 0.001) { p.x += dx / d * (R - d); p.z += dz / d * (R - d); }
+    }
+    return vf;
+  }
+
+  sirenUpdate() {
+    const au = this.au;
+    if (!au) return;
+    const ctx = au.ctx, g = this.g, t = ctx.currentTime;
+    if (!au.siren) {
+      const o = ctx.createOscillator(), gn = ctx.createGain(), f = ctx.createBiquadFilter();
+      o.type = 'square'; f.type = 'lowpass'; f.frequency.value = 1400; gn.gain.value = 0;
+      o.connect(f); f.connect(gn); gn.connect(au.sfx); o.start();
+      au.siren = { o, g: gn };
+    }
+    const on = this.started && this.sfxOn && g.stars > 0 && g.copD < 160;
+    au.siren.g.gain.setTargetAtTime(on ? 0.03 * Math.max(0.15, 1 - g.copD / 160) : 0, t, 0.1);
+    au.siren.o.frequency.setTargetAtTime(650 + 350 * (0.5 + 0.5 * Math.sin(this.simT * 3.6)), t, 0.03);
   }
 
   /* ---------- missions ---------- */
@@ -2383,6 +2724,7 @@ class Component extends DCLogic {
       Object.assign(c, { i, j, ti: i + d[0], tj: j + d[1], cx: i * w.CELL + d[0] * fr * w.CELL, cz: j * w.CELL + d[1] * fr * w.CELL, dx: d[0], dz: d[1], stuck: 0 });
     }
     this.placeAgents();
+    this.resetCrime();
     this.newPickup();
   }
 
@@ -2396,6 +2738,9 @@ class Component extends DCLogic {
     else if (k === 'arrowright' || k === 'd') this.keys.right = down;
     else if (k === ' ' || k === 'spacebar') this.keys.brake = down;
     else if (k === 'h') this.horn(down);
+    else if (k === 'shift') this.keys.run = down;
+    else if (k === 'e') { if (down && !e.repeat) this.toggleEnter(); }
+    else if (k === 'f' || k === 'j') { if (down && !e.repeat) this.punch(); }
     else if (down && !e.repeat && k === 'm') this.musicToggle();
     else if (down && !e.repeat && k === 'n') this.musicNext(1);
     else if (down && !e.repeat && k === 'b') this.musicNext(-1);
@@ -2461,7 +2806,7 @@ class Component extends DCLogic {
     const au = this.au;
     if (!au) return;
     const t = au.ctx.currentTime, p = this.g.p, K = this.keys, E = this.ENG[this.vi];
-    const live = this.started && this.sfxOn;
+    const live = this.started && this.sfxOn && !this.g.onFoot;
     const sp = Math.hypot(p.vx, p.vz), r = Math.min(1, sp / this.V.max), thr = K.up ? 1 : 0;
     const f = E.f0 + (E.f1 - E.f0) * (r * 0.85 + thr * 0.15);
     au.oA.frequency.setTargetAtTime(f, t, 0.08);
@@ -2474,7 +2819,7 @@ class Component extends DCLogic {
     au.road.g.gain.setTargetAtTime(live ? Math.min(0.03, r * r * 0.035) : 0, t, 0.1);
     let near = 0;
     for (const c of this.g.cars) if (Math.hypot(c.x - p.x, c.z - p.z) < 45) near++;
-    au.traffic.g.gain.setTargetAtTime(live ? Math.min(0.05, near * 0.007) : 0, t, 0.3);
+    au.traffic.g.gain.setTargetAtTime((this.started && this.sfxOn) ? Math.min(0.05, near * 0.007) : 0, t, 0.3);
     if (live) {
       this.hornNext -= dt;
       if (this.hornNext <= 0) {
@@ -2517,6 +2862,7 @@ class Component extends DCLogic {
   }
 
   horn(on) {
+    if (on && this.g && this.g.onFoot) return;
     const au = this.au;
     if (!au || !this.sfxOn) return;
     if (au.ctx.state === 'suspended') au.ctx.resume();
@@ -2712,12 +3058,14 @@ class Component extends DCLogic {
     g.shake = Math.max(0, g.shake - dt * 6);
     if (g.toast.t > 0) g.toast.t -= dt;
 
+    if (g.cops && this.started) this.stepWanted(dt);
     // traffic
-    for (const c of g.cars) {
+    for (const c of g.all) {
+      if (c.on === false) continue;
       let sp = c.sp;
       if (Math.hypot(p.x - c.x, p.z - c.z) < c.rad + p.r + 3.5) sp = 0;
       const sig = w.sigMap[c.ti * 20 + c.tj];
-      if (sig) {
+      if (sig && c.mode !== 'chase') {
         const sd = Math.abs(c.ti * CELL - c.cx) + Math.abs(c.tj * CELL - c.cz);
         const stop = w.HALF + 3.6 + c.hl;
         const stt = c.dz === 0 ? sig.sa : sig.sb;
@@ -2725,8 +3073,8 @@ class Component extends DCLogic {
       }
       let blocked = false;
       const ign = c.stuck > 6;
-      for (const o of g.cars) {
-        if (o === c) continue;
+      for (const o of g.all) {
+        if (o === c || o.on === false) continue;
         const perp = o.dx * c.dx + o.dz * c.dz === 0;
         if (ign && perp) continue;
         const rx = o.x - c.x, rz = o.z - c.z;
@@ -2748,7 +3096,11 @@ class Component extends DCLogic {
         let opts = this.neighbors(c.i, c.j);
         const fwd = opts.filter((d) => !(d[0] === -c.dx && d[1] === -c.dz));
         if (fwd.length) opts = fwd;
-        const d = opts[Math.floor(Math.random() * opts.length)];
+        let d = opts[Math.floor(Math.random() * opts.length)];
+        if (c.mode === 'chase' && Math.random() < 0.85) {
+          let bs = -1e9;
+          for (const o of opts) { const sc = o[0] * (p.x - c.cx) + o[1] * (p.z - c.cz); if (sc > bs) { bs = sc; d = o; } }
+        }
         c.dx = d[0]; c.dz = d[1]; c.ti = c.i + d[0]; c.tj = c.j + d[1];
       }
       c.x = c.cx + c.dz * 5.5;
@@ -2760,6 +3112,7 @@ class Component extends DCLogic {
 
     let vf = 0;
     if (this.started) {
+      if (g.onFoot) { vf = this.footMove(dt); } else {
       const fx = Math.cos(p.a), fz = Math.sin(p.a), rx = -fz, rz = fx;
       vf = p.vx * fx + p.vz * fz;
       let vl = p.vx * rx + p.vz * rz;
@@ -2814,7 +3167,8 @@ class Component extends DCLogic {
       if (p.z < lo) { p.z = lo; p.vz = Math.abs(p.vz) * 0.3; }
       if (p.z > hi) { p.z = hi; p.vz = -Math.abs(p.vz) * 0.3; }
 
-      for (const c of g.cars) {
+      for (const c of g.all) {
+        if (c.on === false) continue;
         const dx = p.x - c.x, dz = p.z - c.z, d = Math.hypot(dx, dz);
         const R = p.r + c.rad;
         if (d < R && d > 0.001) {
@@ -2826,6 +3180,7 @@ class Component extends DCLogic {
       }
 
       this.hitPeople();
+      }
 
       // traffic signals: running a red costs a fine
       const ii = Math.round(p.x / CELL), jj = Math.round(p.z / CELL);
@@ -2836,7 +3191,7 @@ class Component extends DCLogic {
         if (ikey !== -1) {
           const spd2 = Math.hypot(p.vx, p.vz);
           const st = Math.abs(p.vx) > Math.abs(p.vz) ? sgn.sa : sgn.sb;
-          if (st === 'R' && spd2 > 3 && g.fineCool <= 0) {
+          if (st === 'R' && spd2 > 3 && g.fineCool <= 0 && !g.onFoot) {
             g.score = Math.max(0, g.score - 50);
             g.fineCool = 4;
             g.shake = Math.max(g.shake, 0.6);
@@ -2871,6 +3226,8 @@ class Component extends DCLogic {
     }
 
     // player mesh
+    this.playerGroup.visible = !g.onFoot;
+    if (g.onFoot) this.animAvatar(dt);
     this.playerGroup.position.set(p.x, 0, p.z);
     this.playerGroup.rotation.y = Math.PI / 2 - p.a;
     this.playerBody.rotation.z = -p.steer * Math.min(1, Math.abs(vf) / (V.max * 0.6)) * V.roll;
@@ -2972,6 +3329,20 @@ class Component extends DCLogic {
     }
     this.setText('hud-mission', line);
     this.setText('hud-speed', String(Math.round(Math.hypot(p.vx, p.vz) * 3.6)));
+    const st = g.stars || 0;
+    const wEl = document.getElementById('hud-wanted');
+    if (wEl) {
+      this.setText('hud-wanted', st ? 'WANTED ' + '★'.repeat(st) + '☆'.repeat(5 - st) : '');
+      wEl.style.display = st ? 'block' : 'none';
+      wEl.style.color = Math.floor(this.simT * 3) % 2 ? '#FF5A5A' : '#7FA6FF';
+    }
+    let pr = '';
+    if (g.bust > 0.05) pr = 'Cops closing in. Keep moving!';
+    else if (g.onFoot) {
+      const nv = this.nearVehicle();
+      pr = nv ? 'E · ' + (nv.kind === 'own' ? 'Get back in your ' + this.VEH[g.parked.vi].name : 'Take the ' + this.VEH[nv.car.vk].name) : 'F punch · Shift run · E vehicle';
+    } else if (st) pr = 'Lose the police to clear your stars';
+    this.setText('hud-prompt', pr);
     const AL = this.ALBUMS[this.alb];
     this.setText('mus-title', AL.tracks[this.trk].title);
     this.setText('mus-album', AL.name);
@@ -3045,6 +3416,11 @@ class Component extends DCLogic {
     for (const l of w.landmarks) { ctx.beginPath(); ctx.arc(l.x * s, l.z * s, 4, 0, 6.283); ctx.fill(); }
     ctx.strokeStyle = m.phase === 'pickup' ? '#2BE3B0' : '#F2A33A'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.arc(m.x * s, m.z * s, 8 + 3 * Math.sin(time * 5), 0, 6.283); ctx.stroke();
+    for (const c of g.cops || []) {
+      if (!c.on) continue;
+      ctx.fillStyle = (Math.floor(time * 4) % 2) ? '#FF4A4A' : '#5A8CFF';
+      ctx.beginPath(); ctx.arc(c.x * s, c.z * s, 4.5, 0, 6.283); ctx.fill();
+    }
     ctx.save(); ctx.translate(p.x * s, p.z * s); ctx.rotate(p.a);
     ctx.fillStyle = '#F4EFE6';
     ctx.beginPath(); ctx.moveTo(10, 0); ctx.lineTo(-7, -6); ctx.lineTo(-7, 6); ctx.closePath(); ctx.fill();
@@ -3067,6 +3443,11 @@ class Component extends DCLogic {
       hornDown: () => { if (!this.au) this.audioInit(); this.horn(true); },
       hornUp: () => this.horn(false),
       toggleSfx: () => this.toggleSfx(),
+      onFoot: !!this.state.onFoot,
+      enterLabel: this.state.onFoot ? 'Enter' : 'Exit',
+      enterDown: () => this.toggleEnter(),
+      punchDown: () => this.punch(),
+      runDown: set('run', true), runUp: set('run', false),
       sfxLabel: this.state.sfx === false ? 'Sound: Off' : 'Sound: On',
       showTilt: !!this.state.tiltAvail,
       tiltLabel: this.state.tilt ? 'Tilt: On' : 'Tilt: Off',
@@ -3077,7 +3458,7 @@ class Component extends DCLogic {
       showRide: this.state.menu && this.state.step === 'ride',
       stageStyle: this.state.fake ? 'position:fixed;left:0;top:0;width:100vw;height:100dvh;z-index:9999;overflow:hidden;border:0;border-radius:0;background:#0F1424;--ac:' + P.ac : 'position:relative;border-radius:20px;overflow:hidden;border:1px solid ' + P.ac + '55;background:#9CC8F0;--ac:' + P.ac,
       pageTitle: 'Drive through ' + P.name + '.',
-      pageSub: P.blurb + ' Pick up a hot biryani order and deliver it before it goes cold.',
+      pageSub: P.blurb + ' Pick up a hot biryani order and deliver it before it goes cold. Press E to get out of the vehicle, F to punch, Shift to run. Hurting people draws police.',
       placeName: P.name, placeArea: P.area, placeShort: P.short, placeBlurb: P.blurb,
       places: this.PLACES.map((p) => {
         const sel = this.state.chosen && this.state.placeKey === p.key;
