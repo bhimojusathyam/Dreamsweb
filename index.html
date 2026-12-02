@@ -132,9 +132,9 @@ a{color:#F2A33A}a:hover{color:#FFD08A}
 </div>
 <button class="touch a-horn" data-ev-pointerdown="hornDown" data-ev-pointerup="hornUp" data-ev-pointerleave="hornUp" data-ev-pointercancel="hornUp" aria-label="Horn" style="position:absolute;right:202px;bottom:26px;width:60px;height:60px;border-radius:50%;border:1px solid rgba(244,239,230,0.3);background:rgba(23,28,51,0.92);color:#F4EFE6;touch-action:none;display:flex;align-items:center;justify-content:center;padding:0;font-family:'Inter',sans-serif;font-weight:700;font-size:12px">Horn</button>
 <button class="touch a-enter" data-ev-pointerdown="enterDown" aria-label="Enter or exit vehicle" style="position:absolute;right:202px;bottom:94px;width:60px;height:60px;border-radius:50%;border:1px solid rgba(244,239,230,0.3);background:rgba(23,28,51,0.92);color:#F4EFE6;touch-action:none;display:flex;align-items:center;justify-content:center;padding:0;font-family:'Inter',sans-serif;font-weight:700;font-size:12px"><span data-t="enterLabel"></span></button>
-<div data-if="onFoot" style="display:contents">
-<button class="touch a-punch" data-ev-pointerdown="punchDown" aria-label="Punch" style="position:absolute;right:268px;bottom:26px;width:60px;height:60px;border-radius:50%;border:1px solid rgba(244,239,230,0.3);background:rgba(23,28,51,0.92);color:#F4EFE6;touch-action:none;display:flex;align-items:center;justify-content:center;padding:0;font-family:'Inter',sans-serif;font-weight:700;font-size:12px">Punch</button>
-<button class="touch a-run" data-ev-pointerdown="runDown" data-ev-pointerup="runUp" data-ev-pointerleave="runUp" data-ev-pointercancel="runUp" aria-label="Run" style="position:absolute;right:268px;bottom:94px;width:60px;height:60px;border-radius:50%;border:1px solid rgba(244,239,230,0.3);background:rgba(23,28,51,0.92);color:#F4EFE6;touch-action:none;display:flex;align-items:center;justify-content:center;padding:0;font-family:'Inter',sans-serif;font-weight:700;font-size:12px">Run</button>
+<div data-if="actShow" style="display:contents">
+<button class="touch a-punch" data-ev-pointerdown="punchDown" data-ev-pointerup="punchUp" data-ev-pointerleave="punchUp" data-ev-pointercancel="punchUp" aria-label="Punch" style="position:absolute;right:268px;bottom:26px;width:60px;height:60px;border-radius:50%;border:1px solid rgba(244,239,230,0.3);background:rgba(23,28,51,0.92);color:#F4EFE6;touch-action:none;display:flex;align-items:center;justify-content:center;padding:0;font-family:'Inter',sans-serif;font-weight:700;font-size:12px"><span data-t="punchLabel"></span></button>
+<button class="touch a-run" data-ev-pointerdown="runDown" data-ev-pointerup="runUp" data-ev-pointerleave="runUp" data-ev-pointercancel="runUp" aria-label="Run" style="position:absolute;right:268px;bottom:94px;width:60px;height:60px;border-radius:50%;border:1px solid rgba(244,239,230,0.3);background:rgba(23,28,51,0.92);color:#F4EFE6;touch-action:none;display:flex;align-items:center;justify-content:center;padding:0;font-family:'Inter',sans-serif;font-weight:700;font-size:12px"><span data-t="runLabel"></span></button>
 </div>
 </div>
 
@@ -239,7 +239,9 @@ class Component extends DCLogic {
       { name: 'Auto', sub: 'Classic, zippy', max: 24, acc: 16, brk: 36, fr: 10, rev: 5, steer: 2.1, sref: 6, r: 1.5, dist: 10, camH: 4.6, roll: 0.1 },
       { name: 'Car', sub: 'Fast, grippy', max: 40, acc: 22, brk: 45, fr: 9, rev: 7, steer: 2.0, sref: 8, r: 1.8, dist: 10.5, camH: 4.8, roll: 0.06 },
       { name: 'Bus', sub: 'Wide turns', max: 22, acc: 7, brk: 26, fr: 8, rev: 4, steer: 1.15, sref: 8, r: 3.2, dist: 15, camH: 6.8, roll: 0.03 },
-      { name: 'Truck', sub: 'Heavy, slow to stop', max: 26, acc: 9, brk: 28, fr: 8, rev: 4, steer: 1.3, sref: 8, r: 2.7, dist: 15, camH: 7, roll: 0.04 }
+      { name: 'Truck', sub: 'Heavy, slow to stop', max: 26, acc: 9, brk: 28, fr: 8, rev: 4, steer: 1.3, sref: 8, r: 2.7, dist: 15, camH: 7, roll: 0.04 },
+      { name: 'Jet', sub: 'Airport only: take off and fly', plane: true, max: 80, acc: 14, brk: 22, fr: 1.2, rev: 0, steer: 0.8, sref: 8, r: 5, dist: 32, camH: 11, roll: 0.6 },
+      { name: 'Helicopter', sub: 'Lift off and hover anywhere', plane: true, heli: true, max: 42, acc: 10, brk: 16, fr: 4, rev: 0, steer: 1.2, sref: 8, r: 3.2, dist: 22, camH: 8, roll: 0.5 }
     ];
     this.PLACES = [
       { key: 'hitec', name: 'HITEC City', short: 'HITEC City', area: 'Cyber Towers', sub: 'Glass towers and the IT corridor', ac: '#63B3ED', hour: 11.2, ground: '#8f9a8a', sp: [3, 4],
@@ -295,7 +297,25 @@ class Component extends DCLogic {
         zones: [['Parking Plaza', 'expo', 4, 4, 4, 4], ['Financial District', 'tower', 5, 8, 0, 3], ['Tech Park Campus', 'campus', 0, 4, 0, 4], ['Nanakramguda', 'campus', 0, 8, 5, 8], ['Gachibowli', 'campus']],
         special: {}, lake: null, bridge: null,
         labels: [['Financial District', 6.5, 1.5, 100], ['Tech Park Campus', 1.5, 1.5, 36]],
-        drops: [['Wipro Junction', 4.5, 4], ['Financial District', 6.5, 2], ['Nanakramguda', 7.5, 6], ['Tech Park Gate 2', 1.5, 2], ['ISB Road', 1.5, 6]] }
+        drops: [['Wipro Junction', 4.5, 4], ['Financial District', 6.5, 2], ['Nanakramguda', 7.5, 6], ['Tech Park Gate 2', 1.5, 2], ['ISB Road', 1.5, 6]] },
+      { key: 'canyon', name: 'Boulder Hills Canyon Bridge', short: 'Canyon Bridge', area: 'Gandipet', sub: 'Orange boulders and a gorge crossing', ac: '#F29A4B', hour: 14.4, ground: '#a9c46c', sp: [1, 4],
+        blurb: 'A highway bridge across a river gorge between orange Deccan boulders, lime-green trees and white stone abutments.',
+        zones: [['Boulder Hills', 'canyon']],
+        special: {}, lake: { rects: [[1, 7, 3, 3], [1, 7, 4, 4]], statue: false, canyon: true }, bridge: { x: 4.5, z: 4, x0: 1, x1: 8, style: 'girder' },
+        labels: [['Canyon Bridge', 4.5, 4, 70], ['River Gorge', 4.5, 3.5, 14], ['River Gorge', 4.5, 4.5, 14]],
+        drops: [['Canyon Bridge', 4.5, 4], ['Boulder Point', 1.5, 2], ['Gorge Viewpoint', 7.5, 2], ['Orange Rock Cafe', 1.5, 7], ['Forest Rest Stop', 7.5, 7], ['Toll Plaza', 0.5, 4]] },
+      { key: 'forest', name: 'Mrugavani Hills & Forest', short: 'Hills & Forest', area: 'Chilkur', sub: 'Green hills, pines and a forest lake', ac: '#7BD88F', hour: 8.4, ground: '#5f8f48', sp: [3, 4], hills: true,
+        blurb: 'Rolling green hills, dense forest, boulder outcrops and a quiet lake, with a few village lanes at the edge of the reserve.',
+        zones: [['Chilkur Village', 'village', 0, 1, 6, 8], ['Hilltop Temple', 'village', 7, 8, 0, 1], ['Mrugavani Forest', 'forest']],
+        special: {}, lake: { rects: [[5, 6, 5, 6]], statue: false }, bridge: null,
+        labels: [['Mrugavani Forest', 4, 3, 50], ['Forest Lake', 5.5, 5.5, 14], ['Chilkur Village', 0.5, 7, 22]],
+        drops: [['Forest Gate', 4.5, 4], ['Deer Park', 1.5, 2], ['Hilltop Temple', 7.5, 1], ['Nature Cafe', 1.5, 7], ['Lake View', 4.5, 6], ['Watch Tower', 7.5, 4]] },
+      { key: 'airport', name: 'Rajiv Gandhi International Airport', short: 'Airport', area: 'Shamshabad', sub: 'Terminal, runway, tower and jets', ac: '#5AC8FA', hour: 18.2, ground: '#8f9a80', sp: [3, 5],
+        blurb: 'The Shamshabad airport at dusk: a curved-roof terminal, the control tower, runway and taxiway lights, jets at the gates and the hotel and cargo zones around it.',
+        zones: [['Runway & Gates', 'airfield', 0, 8, 0, 3], ['Airport Hotels', 'tower', 6, 8, 4, 5], ['RGIA Terminal', 'expo', 3, 5, 4, 5], ['Cargo City', 'expo', 0, 2, 4, 5], ['Shamshabad', 'mid']],
+        special: { '4,4': 'buildTerminal', '3,4': 'buildTerminal', '5,4': 'buildTerminal', '2,4': 'buildAtc' }, lake: null, bridge: null,
+        labels: [['RGIA Terminal', 4, 4.5, 38], ['Control Tower', 2.5, 4.5, 90], ['Runway', 4.5, 0.5, 14], ['Gates', 4.5, 2.5, 14]],
+        drops: [['Terminal Departures', 4.5, 4], ['Control Tower', 2.5, 4], ['Cargo City', 1.5, 5], ['Airport Hotel', 7.5, 4.5], ['Car Park', 4.5, 5.5], ['Runway Viewpoint', 4.5, 1], ['Fuel Farm', 7.5, 1.5]] }
     ];
     this.placeKey = 'hitec';
     this.curKey = null;
@@ -309,7 +329,9 @@ class Component extends DCLogic {
       { wa: 'square', wb: 'sawtooth', f0: 38, f1: 96, ratioB: 2.0, cut0: 500, cut1: 1100, gain: 0.65, amDepth: 0.6, am0: 5, am1: 20 },
       { wa: 'sawtooth', wb: 'triangle', f0: 40, f1: 150, ratioB: 2, cut0: 500, cut1: 1500, gain: 0.5, amDepth: 0.12, am0: 30, am1: 60 },
       { wa: 'sawtooth', wb: 'square', f0: 26, f1: 80, ratioB: 2, cut0: 300, cut1: 700, gain: 0.7, amDepth: 0.3, am0: 6, am1: 16 },
-      { wa: 'sawtooth', wb: 'sawtooth', f0: 22, f1: 70, ratioB: 2.01, cut0: 260, cut1: 650, gain: 0.8, amDepth: 0.35, am0: 5, am1: 14 }
+      { wa: 'sawtooth', wb: 'sawtooth', f0: 22, f1: 70, ratioB: 2.01, cut0: 260, cut1: 650, gain: 0.8, amDepth: 0.35, am0: 5, am1: 14 },
+      { wa: 'sawtooth', wb: 'sawtooth', f0: 60, f1: 280, ratioB: 1.5, cut0: 800, cut1: 3400, gain: 0.7, amDepth: 0.15, am0: 25, am1: 50 },
+      { wa: 'sawtooth', wb: 'square', f0: 34, f1: 95, ratioB: 1.5, cut0: 500, cut1: 1500, gain: 0.75, amDepth: 0.85, am0: 12, am1: 26 }
     ];
     this.HORN = [
       { bell: true, tones: [1760, 2349], cut: 6000, gain: 0.22 },
@@ -317,7 +339,9 @@ class Component extends DCLogic {
       { wave: 'square', tones: [330, 415], cut: 1800, gain: 0.07 },
       { wave: 'sawtooth', tones: [420, 520], cut: 2000, gain: 0.08 },
       { wave: 'sawtooth', tones: [175, 220, 262], cut: 1500, gain: 0.1 },
-      { wave: 'sawtooth', tones: [130, 165, 196, 65], cut: 1200, gain: 0.12 }
+      { wave: 'sawtooth', tones: [130, 165, 196, 65], cut: 1200, gain: 0.12 },
+      { wave: 'sawtooth', tones: [196, 247, 294], cut: 1800, gain: 0.08 },
+      { wave: 'sawtooth', tones: [220, 277, 330], cut: 1800, gain: 0.08 }
     ];
     this.ALBUMS = [
       { name: 'Thathayya Tape Recorder', mood: 'Veranda cassette melodies', scale: [0, 2, 4, 7, 9], root: 196, bpm: 78, dens: 0.45, wave: 'triangle', wave2: 'sine', cut: 2400, dec: 1.6, vel: 1.1, crackle: true,
@@ -485,7 +509,7 @@ class Component extends DCLogic {
     this.place = P; this.curKey = P.key;
     w.lakes = [];
     if (P.lake) for (const r of P.lake.rects) w.lakes.push({ x: r[0] * C + H, z: r[2] * C + H, w: (r[1] - r[0] + 1) * C - R, d: (r[3] - r[2] + 1) * C - R, r });
-    w.bridge = P.bridge ? { x: P.bridge.x * C, z: P.bridge.z * C, x0: P.bridge.x0 * C, x1: P.bridge.x1 * C } : null;
+    w.bridge = P.bridge ? { x: P.bridge.x * C, z: P.bridge.z * C, x0: P.bridge.x0 * C, x1: P.bridge.x1 * C, style: P.bridge.style } : null;
   }
   neighbors(i, j) {
     const w = this.w, out = [];
@@ -662,21 +686,31 @@ class Component extends DCLogic {
   }
   modelPickup(cab, bed) {
     const B = this.makeBuilder();
-    B.box(0, 0.75, 0, 1.9, 0.5, 4.8, '#2B2B2B');
-    B.box(0, 1.4, 1.45, 1.9, 1.3, 1.6, cab);
-    B.box(0, 1.75, 2.26, 1.7, 0.7, 0.06, '#22303B', 0, -0.2);
-    B.box(0, 2.1, 1.35, 1.9, 0.1, 1.5, cab);
-    B.box(0, 1.0, 2.4, 1.9, 0.4, 0.3, '#222222');
-    B.box(0, 1.15, -1.0, 2.0, 0.15, 2.6, '#444444');
-    B.box(-0.95, 1.55, -1.0, 0.1, 0.6, 2.6, bed);
-    B.box(0.95, 1.55, -1.0, 0.1, 0.6, 2.6, bed);
-    B.box(0, 1.55, -2.3, 2.0, 0.6, 0.1, bed);
-    B.box(0, 1.55, 0.3, 2.0, 0.6, 0.1, bed);
-    B.box(-0.4, 1.95, -0.7, 0.9, 0.7, 0.8, '#C9A24A');
-    B.box(0.35, 1.9, -1.5, 0.9, 0.6, 0.9, '#8A6B4A');
-    B.part('sph', 0.35, 1.65, -0.3, 0.7, 0.4, 0.6, '#E8E1D0');
-    for (const z of [1.5, -1.5]) for (const sx of [-0.98, 0.98]) { B.cylX(sx, 0.45, z, 0.9, 0.3, '#151515'); B.cylX(sx * 1.03, 0.45, z, 0.4, 0.32, '#9AA0A8'); }
-    for (const sx of [-0.65, 0.65]) { B.sph(sx, 1.0, 2.5, 0.3, 0.2, 0.1, '#FFF6CC'); B.box(sx, 1.0, -2.36, 0.3, 0.2, 0.05, '#C23A3A'); }
+    const glass = '#22313D', dark = '#16181C', chrome = '#C9CED6';
+    B.box(0, 0.7, 0, 1.9, 0.4, 4.9, '#2A2A2E');
+    B.box(0, 1.1, 1.5, 1.9, 0.6, 1.9, cab);                 // hood + cab lower
+    B.box(0, 1.5, 0.6, 1.86, 0.5, 1.4, cab);
+    B.box(0, 1.78, 0.55, 1.8, 0.55, 1.3, glass);             // cabin glass
+    B.box(0, 1.8, 1.25, 1.7, 0.6, 0.07, glass, 0, -0.5);     // windshield
+    B.box(0, 2.1, 0.45, 1.8, 0.08, 1.2, cab);                // roof
+    B.box(0, 1.3, 2.45, 1.8, 0.45, 0.06, dark);              // grille
+    B.box(0, 1.3, 2.48, 1.2, 0.05, 0.03, chrome);
+    B.box(0, 0.85, 2.5, 1.95, 0.25, 0.2, dark);              // bumper
+    for (const sx of [-1, 1]) {
+      B.box(sx * 0.98, 1.0, -0.2, 0.08, 0.7, 4.4, cab);      // sides
+      B.box(sx * 0.96, 1.55, -1.45, 0.1, 0.5, 2.6, bed);     // bed rails
+      B.box(sx * 0.98, 1.8, 0.45, 0.1, 0.2, 0.2, dark);       // mirror
+    }
+    B.box(0, 1.3, -1.45, 1.8, 0.12, 2.6, '#3A3A3E');
+    B.box(0, 1.55, -2.7, 1.9, 0.5, 0.1, bed);
+    B.box(0, 1.55, -0.15, 1.9, 0.5, 0.1, bed);
+    B.box(-0.4, 1.8, -1.0, 0.9, 0.7, 0.8, '#C9A24A');
+    B.box(0.35, 1.75, -1.9, 0.9, 0.6, 0.9, '#8A6B4A');
+    for (const sx of [-0.65, 0.65]) { B.box(sx, 1.4, 2.46, 0.4, 0.2, 0.06, '#FFF4C2'); B.box(sx, 1.4, -2.74, 0.3, 0.2, 0.05, '#C9262B'); }
+    for (const sx of [-0.95, 0.95]) for (const sz of [1.6, -1.6]) {
+      B.box(sx * 1.02, 0.72, sz, 0.06, 0.8, 1.0, dark);
+      this.vWheel(B, sx, 0.46, sz, 0.92, 0.3);
+    }
     return B.geometry();
   }
   modelAutoOld(body, roof) {
@@ -696,30 +730,62 @@ class Component extends DCLogic {
     B.sph(0, 0.85, 1.5, 0.3, 0.3, 0.3, '#FFF6CC');
     return B.geometry();
   }
+  vWheel(B, x, y, z, d, wd) {
+    const out = x > 0 ? 1 : -1;
+    B.cylX(x, y, z, d, wd, '#141414');
+    B.cylX(x + out * wd * 0.12, y, z, d * 0.62, wd * 0.9, '#B8BEC6');
+    B.cylX(x + out * wd * 0.2, y, z, d * 0.28, wd * 0.9, '#3A3F47');
+  }
   modelHatch(color) {
     const B = this.makeBuilder();
-    const glass = '#1F2A33', rub = '#151515', dark = '#1C1F24';
-    B.box(0, 0.62, 0, 1.75, 0.55, 3.9, color);
-    B.box(0, 0.98, 1.2, 1.7, 0.2, 1.2, color);
-    B.box(0, 1.2, -0.15, 1.55, 0.5, 2.0, color);
-    B.box(0, 1.3, -0.1, 1.58, 0.42, 1.8, glass);
-    B.box(0, 1.33, 0.9, 1.5, 0.5, 0.06, glass, 0, -0.6);
-    B.box(0, 1.33, -1.1, 1.5, 0.5, 0.06, glass, 0, 0.6);
-    B.box(0, 1.62, -0.1, 1.5, 0.08, 1.7, color);
+    const glass = '#22313D', dark = '#16181C', chrome = '#C9CED6', lamp = '#FFF4C2';
+    // sill / underbody
+    B.box(0, 0.38, 0, 1.7, 0.3, 4.0, dark);
+    // main lower body, slightly narrower rounded ends
+    B.box(0, 0.78, 0, 1.78, 0.62, 3.9, color);
+    B.box(0, 0.62, 1.95, 1.7, 0.4, 0.3, color);
+    B.box(0, 0.62, -1.95, 1.7, 0.4, 0.3, color);
+    // sloped hood and boot
+    B.box(0, 1.14, 1.32, 1.68, 0.1, 1.25, color, 0, -0.1);
+    B.box(0, 1.16, -1.42, 1.66, 0.1, 1.0, color, 0, 0.08);
+    // glass cabin
+    B.box(0, 1.34, -0.1, 1.6, 0.52, 1.9, glass);
+    B.box(0, 1.36, 0.82, 1.52, 0.52, 0.07, glass, 0, -0.78);
+    B.box(0, 1.36, -1.0, 1.52, 0.5, 0.07, glass, 0, 0.7);
+    // roof and pillars
+    B.box(0, 1.65, -0.12, 1.52, 0.08, 1.55, color);
     for (const sx of [-1, 1]) {
-      B.box(sx * 0.79, 1.3, 0.3, 0.05, 0.45, 0.08, color);
-      B.box(sx * 0.79, 1.3, -0.55, 0.05, 0.45, 0.08, color);
-      B.box(sx * 0.92, 1.2, 0.75, 0.12, 0.12, 0.2, color);
+      B.box(sx * 0.8, 1.38, 0.72, 0.07, 0.5, 0.09, color, 0, -0.78);
+      B.box(sx * 0.81, 1.36, -0.08, 0.06, 0.5, 0.09, color);
+      B.box(sx * 0.8, 1.38, -0.95, 0.07, 0.5, 0.1, color, 0, 0.7);
+      B.box(sx * 0.9, 1.32, 0.88, 0.14, 0.12, 0.22, color);        // mirrors
+      B.box(sx * 0.9, 0.84, 0.35, 0.03, 0.03, 0.25, '#9AA0A8');    // door handle
+      B.box(sx * 0.9, 0.84, -0.55, 0.03, 0.03, 0.25, '#9AA0A8');
+      B.box(sx * 0.9, 0.82, 0.0, 0.02, 0.5, 0.03, dark);           // door seams
+      B.box(sx * 0.9, 0.82, -0.9, 0.02, 0.5, 0.03, dark);
+      B.box(sx * 0.9, 0.82, 0.9, 0.02, 0.5, 0.03, dark);
+      B.box(sx * 0.9, 0.5, 0, 0.06, 0.14, 3.0, dark);              // side skirt
     }
-    B.box(0, 0.38, 2.0, 1.7, 0.22, 0.15, dark);
-    B.box(0, 0.38, -2.0, 1.7, 0.22, 0.15, dark);
-    for (const sx of [-0.87, 0.87]) for (const sz of [-1.2, 1.2]) {
-      B.cylX(sx, 0.33, sz, 0.68, 0.26, rub);
-      B.cylX(sx * 1.03, 0.33, sz, 0.34, 0.28, '#9AA0A8');
+    // bumpers
+    B.box(0, 0.44, 2.04, 1.74, 0.2, 0.14, dark);
+    B.box(0, 0.44, -2.04, 1.74, 0.2, 0.14, dark);
+    // front face
+    B.box(0, 0.82, 1.98, 0.8, 0.2, 0.05, dark);
+    B.box(0, 0.82, 2.0, 0.8, 0.04, 0.03, chrome);
+    for (const sx of [-0.62, 0.62]) {
+      B.box(sx, 0.92, 1.97, 0.4, 0.17, 0.07, lamp);
+      B.box(sx, 0.62, 2.0, 0.28, 0.1, 0.05, '#FFE9A0');
+      B.box(sx, 0.9, -1.98, 0.42, 0.2, 0.06, '#C9262B');
     }
-    for (const sx of [-0.6, 0.6]) { B.box(sx, 0.82, 1.96, 0.38, 0.2, 0.05, '#FFF6CC'); B.box(sx, 0.82, -1.96, 0.38, 0.2, 0.05, '#C23A3A'); }
-    B.box(0, 0.7, 1.96, 0.7, 0.2, 0.05, dark);
-    B.box(0, 0.55, -1.99, 0.5, 0.14, 0.03, '#E8E1D0');
+    B.box(0, 0.62, -1.99, 0.46, 0.14, 0.03, '#EDEAE0');
+    B.box(0, 0.78, -1.99, 0.8, 0.05, 0.03, '#8E1A1E');
+    // antenna
+    B.cyl(0.5, 1.95, -0.95, 0.03, 0.55, dark);
+    // wheel arches and wheels
+    for (const sx of [-0.9, 0.9]) for (const sz of [-1.25, 1.22]) {
+      B.box(sx * 0.99, 0.62, sz, 0.05, 0.62, 0.95, dark);
+      this.vWheel(B, sx, 0.34, sz, 0.7, 0.26);
+    }
     return B.geometry();
   }
   modelHatchOld(color) {
@@ -734,11 +800,49 @@ class Component extends DCLogic {
   }
   modelBus(color) {
     const B = this.makeBuilder();
-    B.box(0, 1.9, 0, 2.5, 2.6, 9, color);
-    B.box(0, 2.35, 0, 2.54, 0.9, 8.4, '#243642');
-    B.box(0, 1.2, 0, 2.52, 0.4, 9.02, '#F2F2F2');
-    B.box(0, 2.35, 4.51, 2.2, 1.1, 0.05, '#243642');
-    for (const sx of [-1.25, 1.25]) for (const sz of [-3, 3]) B.cylX(sx, 0.5, sz, 1.0, 0.35, '#151515');
+    const glass = '#24384A', dark = '#16181C', white = '#F2F2F2', chrome = '#C9CED6';
+    B.box(0, 0.62, 0, 2.3, 0.4, 9.2, dark);
+    B.box(0, 1.55, 0, 2.5, 1.5, 9.0, color);                // lower body
+    B.box(0, 2.95, 0, 2.46, 1.3, 9.0, color);               // upper body
+    B.box(0, 1.9, 0, 2.52, 0.3, 9.02, white);               // white belt
+    B.box(0, 2.5, 0.0, 2.2, 0.07, 8.7, '#E6A33A');          // accent stripe
+    B.box(0, 3.62, 0, 2.3, 0.15, 8.9, white);               // roof
+    B.box(0, 3.78, -1.0, 1.4, 0.3, 2.6, '#CFD4DA');         // roof AC unit
+    B.box(0, 3.8, 2.3, 1.2, 0.18, 1.2, '#CFD4DA');
+    // side windows: individual panes with pillars
+    for (const sx of [-1, 1]) {
+      for (let k = 0; k < 7; k++) {
+        const z = -3.4 + k * 1.15;
+        B.box(sx * 1.24, 3.0, z, 0.05, 0.85, 0.95, glass);
+        B.box(sx * 1.25, 3.0, z + 0.57, 0.05, 0.9, 0.08, dark);
+      }
+      B.box(sx * 1.25, 1.55, 0.8, 0.04, 1.2, 0.05, dark);   // body panel lines
+      B.box(sx * 1.25, 1.55, -2.2, 0.04, 1.2, 0.05, dark);
+      B.box(sx * 1.3, 3.0, 3.9, 0.3, 0.9, 0.18, dark);      // mirror arm
+    }
+    // front door (right side) and glass door
+    B.box(1.25, 2.2, 3.6, 0.05, 1.9, 1.0, glass);
+    B.box(1.26, 2.2, 3.6, 0.04, 1.95, 0.06, dark);
+    // windshield, destination board
+    B.box(0, 2.9, 4.51, 2.2, 1.0, 0.06, glass);
+    B.box(0, 2.9, 4.54, 0.07, 1.0, 0.03, dark);
+    B.box(0, 3.5, 4.52, 1.6, 0.26, 0.06, '#FFB43A');
+    B.box(0, 1.15, 4.53, 2.1, 0.5, 0.06, dark);            // grille
+    B.box(0, 1.15, 4.57, 1.6, 0.06, 0.03, chrome);
+    B.box(0, 0.8, 4.6, 2.5, 0.22, 0.2, dark);              // bumper
+    for (const sx of [-0.95, 0.95]) {
+      B.box(sx, 1.45, 4.53, 0.4, 0.28, 0.06, '#FFF4C2');
+      B.box(sx, 1.45, -4.53, 0.4, 0.28, 0.06, '#C9262B');
+    }
+    B.box(0, 2.6, -4.51, 2.2, 0.95, 0.06, glass);          // rear window
+    B.box(0, 0.8, -4.6, 2.5, 0.22, 0.2, dark);
+    B.box(0, 1.5, -4.53, 0.6, 0.18, 0.04, '#EDEAE0');      // plate
+    // wheels with arches
+    for (const sx of [-1.2, 1.2]) for (const sz of [-2.9, -3.65, 3.1]) {
+      if (sz === -3.65) continue;
+      B.box(sx * 1.04, 0.85, sz, 0.08, 0.9, 1.3, dark);
+      this.vWheel(B, sx, 0.52, sz, 1.04, 0.36);
+    }
     return B.geometry();
   }
 
@@ -784,14 +888,44 @@ class Component extends DCLogic {
   }
   modelTruck(cab, cargo) {
     const B = this.makeBuilder();
-    B.box(0, 0.85, 0, 2.2, 0.5, 8.4, '#2B2B2B');
-    B.box(0, 1.95, 3.0, 2.4, 2.2, 2.2, cab);
-    B.box(0, 2.3, 4.12, 2.0, 0.95, 0.06, '#22303B');
-    B.box(0, 1.15, 4.2, 2.4, 0.5, 0.4, '#222222');
-    B.box(0, 2.5, -1.0, 2.5, 2.8, 5.6, cargo);
-    B.box(0, 2.5, -1.0, 2.56, 0.5, 5.62, '#F2A33A');
-    for (const z of [3.0, -1.6, -3.0]) for (const sx of [-1.15, 1.15]) B.cylX(sx, 0.55, z, 1.1, 0.4, '#151515');
-    for (const sx of [-0.8, 0.8]) { B.sph(sx, 1.0, 4.25, 0.35, 0.35, 0.3, '#FFF6CC'); B.box(sx, 1.0, -4.22, 0.4, 0.25, 0.05, '#C23A3A'); }
+    const glass = '#22313D', dark = '#16181C', chrome = '#C9CED6', wood = '#9A6B3A';
+    B.box(0, 0.8, 0, 2.2, 0.4, 8.5, '#2A2A2E');           // chassis
+    // cab-over cabin
+    B.box(0, 1.65, 3.0, 2.4, 1.6, 2.3, cab);
+    B.box(0, 2.9, 3.05, 2.36, 0.9, 2.1, cab);
+    B.box(0, 2.95, 4.12, 2.1, 0.8, 0.06, glass);            // windshield
+    for (const sx of [-1, 1]) {
+      B.box(sx * 1.19, 2.95, 3.0, 0.05, 0.75, 1.3, glass);
+      B.box(sx * 1.2, 1.7, 3.0, 0.03, 0.05, 2.0, dark);
+      B.box(sx * 1.3, 2.9, 4.0, 0.15, 0.7, 0.18, dark);      // mirrors
+      B.box(sx * 1.3, 1.3, 3.0, 0.1, 0.12, 0.6, chrome);     // step
+    }
+    B.box(0, 3.5, 3.05, 2.2, 0.12, 1.9, cab);
+    B.box(0, 1.5, 4.16, 1.7, 0.7, 0.06, dark);              // grille
+    for (let k = 0; k < 4; k++) B.box(0, 1.3 + k * 0.17, 4.2, 1.6, 0.04, 0.03, chrome);
+    B.box(0, 0.85, 4.25, 2.4, 0.3, 0.3, dark);              // bumper
+    for (const sx of [-0.85, 0.85]) {
+      B.box(sx, 1.95, 4.16, 0.4, 0.3, 0.06, '#FFF4C2');
+      B.box(sx, 0.85, -4.3, 0.4, 0.22, 0.05, '#C9262B');
+    }
+    B.box(0, 3.45, 4.15, 1.4, 0.2, 0.05, '#F2A33A');        // roof sign
+    // cargo body with slats and a top rim
+    B.box(0, 2.1, -1.0, 2.5, 0.2, 5.8, '#3A3A3E');          // deck
+    for (const sx of [-1.24, 1.24]) {
+      B.box(sx, 2.95, -1.0, 0.1, 1.6, 5.8, cargo);
+      for (let k = 0; k < 6; k++) B.box(sx * 1.03, 2.95, -3.4 + k * 1.0, 0.07, 1.6, 0.1, '#2A2A2E');
+      B.box(sx, 3.8, -1.0, 0.18, 0.12, 5.9, '#2A2A2E');
+    }
+    B.box(0, 2.95, 1.85, 2.5, 1.6, 0.1, cargo);
+    B.box(0, 2.95, -3.9, 2.5, 1.6, 0.12, cargo);
+    B.box(0, 3.35, -1.0, 2.2, 1.1, 5.4, wood);              // load under tarp-like sacks
+    B.sph(0, 4.0, -1.0, 2.1, 0.8, 5.0, '#C9A24A');
+    // tanks and wheels
+    for (const sx of [-1.2, 1.2]) B.cylZ(sx, 1.1, 0.8, 0.7, 1.6, 0.7, '#6A6F78');
+    for (const sx of [-1.15, 1.15]) for (const sz of [3.0, -1.7, -3.0]) {
+      B.box(sx * 1.03, 0.95, sz, 0.08, 1.0, 1.3, dark);
+      this.vWheel(B, sx, 0.58, sz, 1.16, 0.4);
+    }
     return B.geometry();
   }
 
@@ -1016,6 +1150,7 @@ class Component extends DCLogic {
     scene.add(bulbMesh);
 
     this.buildLake();
+    if (this.place.hills) this.buildHills();
     if (w.bridge) this.buildBridge();
     this.buildWires();
 
@@ -1037,11 +1172,20 @@ class Component extends DCLogic {
     this.buildPeople();
 
     // vehicles
-    this.vGeo = [this.modelCycle(), this.modelBike(), this.modelAuto('#1f7a3a', '#E3C77A'), this.modelHatch('#2B5FA8'), this.modelBus('#1E7F5C'), this.modelTruck('#D9534F', '#E8E1D0')];
+    this.vGeo = [this.modelCycle(), this.modelBike(), this.modelAuto('#1f7a3a', '#E3C77A'), this.modelHatch('#2B5FA8'), this.modelBus('#1E7F5C'), this.modelTruck('#D9534F', '#E8E1D0'), this.modelJet(), this.modelHeli()];
     const playerGroup = new T.Group();
     const playerBody = new T.Mesh(this.vGeo[this.vi], this.matCar);
     playerBody.castShadow = true;
     playerGroup.add(playerBody);
+    {
+      const RB = this.makeBuilder();
+      RB.box(0, 0, 0, 13, 0.12, 0.55, '#2A2A2E');
+      RB.box(0, 0, 0, 13, 0.12, 0.55, '#2A2A2E', Math.PI / 2);
+      this.rotor = new T.Mesh(RB.geometry(), this.matCar);
+      this.rotor.position.set(0, 3.9, 0);
+      this.rotor.visible = false;
+      playerGroup.add(this.rotor);
+    }
     scene.add(playerGroup);
     this.playerGroup = playerGroup;
     this.playerBody = playerBody;
@@ -1129,6 +1273,7 @@ class Component extends DCLogic {
     g.inKey = -1;
     g.fineCool = 0;
     this.applyTime();
+    if (this.VEH[this.vi].plane && !this.VEH[this.vi].heli && this.place.key !== 'airport') this.vi = 3;
     this.setVehicle(this.vi);
   }
 
@@ -1141,9 +1286,12 @@ class Component extends DCLogic {
     const kind = this.zoneInfo(cx, cz).kind;
     const sp = this.place.special[bi + ',' + bj];
     w.solids.push({ x: x0, z: z0, w: S, d: S });
-    B.box(cx, SLAB / 2, cz, S, SLAB, S, '#BFAE90');
+    B.box(cx, SLAB / 2, cz, S, SLAB, S, kind === 'canyon' ? '#6FA83A' : kind === 'forest' ? '#4E8A3A' : kind === 'airfield' ? '#6B6F76' : '#BFAE90');
 
     if (sp) this[sp](B, cx, cz, bi, bj);
+    else if (kind === 'canyon') this.buildCanyonBlock(B, x0, z0, bi, bj);
+    else if (kind === 'forest') this.buildForestBlock(B, x0, z0, bi, bj);
+    else if (kind === 'airfield') this.buildAirfieldBlock(B, x0, z0, bi, bj);
     else if (kind === 'garden') this.buildPark(B, cx, cz, bi, bj, true);
     else if (kind === 'expo') this.buildParking(B, cx, cz, bi, bj);
     else if (kind === 'campus') this.buildCampus(B, cx, cz, bi, bj);
@@ -1700,10 +1848,22 @@ class Component extends DCLogic {
       const water = new T.Mesh(new T.PlaneGeometry(L.w, L.d), this.waterMat);
       water.rotation.x = -Math.PI / 2; water.position.set(cxl, 0.12, czl);
       this.scene.add(water);
-      B.box(cxl, hh / 2, L.z, L.w + th, hh, th, '#C9BFA8');
-      B.box(cxl, hh / 2, L.z + L.d, L.w + th, hh, th, '#C9BFA8');
-      B.box(L.x, hh / 2, czl, th, hh, L.d + th, '#C9BFA8');
-      B.box(L.x + L.w, hh / 2, czl, th, hh, L.d + th, '#C9BFA8');
+      const wc = this.place.lake.canyon ? '#D9803C' : '#C9BFA8';
+      B.box(cxl, hh / 2, L.z, L.w + th, hh, th, wc);
+      B.box(cxl, hh / 2, L.z + L.d, L.w + th, hh, th, wc);
+      B.box(L.x, hh / 2, czl, th, hh, L.d + th, wc);
+      B.box(L.x + L.w, hh / 2, czl, th, hh, L.d + th, wc);
+      if (this.place.lake.canyon) {
+        const oc = ['#E58B3F', '#D9742F', '#F0A055', '#C9652A'];
+        for (let k = 0; k < Math.floor(L.w / 7); k++) for (const zz of [L.z, L.z + L.d]) {
+          const hs = this.hash(Math.floor(L.x), Math.floor(zz), 700 + k);
+          B.sph(L.x + 3 + k * 7 + hs * 3, 1.6 + hs * 1.4, zz + (zz === L.z ? -1 : 1) * (0.4 + hs), 4 + hs * 3, 3 + hs * 3, 3.4 + hs * 2, oc[k % 4], 'ico');
+        }
+        for (let k = 0; k < Math.floor(L.d / 7); k++) for (const xx of [L.x, L.x + L.w]) {
+          const hs = this.hash(Math.floor(xx), Math.floor(L.z), 760 + k);
+          B.sph(xx + (xx === L.x ? -1 : 1) * (0.4 + hs), 1.6 + hs * 1.4, L.z + 3 + k * 7 + hs * 3, 3.4 + hs * 2, 3 + hs * 3, 4 + hs * 3, oc[(k + 1) % 4], 'ico');
+        }
+      }
     }
     if (this.place.lake.statue) {
       const L = w.lakes[0], cxl = L.x + L.w / 2, czl = L.z + L.d / 2;
@@ -1719,7 +1879,268 @@ class Component extends DCLogic {
     this.scene.add(m);
   }
 
+  modelHeli() {
+    const B = this.makeBuilder();
+    const red = '#D94A3A', white = '#F2F4F8', dark = '#1C1F24', glass = '#22313D';
+    for (const sx of [-1.1, 1.1]) {
+      B.box(sx, 0.2, 0.3, 0.16, 0.16, 4.4, dark);
+      B.box(sx * 0.95, 0.75, 1.3, 0.12, 1.2, 0.14, dark);
+      B.box(sx * 0.95, 0.75, -0.7, 0.12, 1.2, 0.14, dark);
+    }
+    B.sph(0, 1.9, 0.4, 2.6, 2.6, 5.4, red, 'ico');
+    B.sph(0, 2.05, 1.9, 2.1, 1.8, 2.3, glass, 'ico');
+    B.box(0, 1.35, 0.2, 2.5, 0.12, 4.2, white);
+    B.box(0, 3.15, -0.3, 1.5, 0.7, 2.3, white);
+    B.box(0, 2.35, -3.4, 0.55, 0.65, 4.8, red);
+    B.box(0, 3.1, -5.7, 0.16, 1.7, 1.2, white);
+    B.box(0.2, 3.1, -5.7, 0.08, 1.7, 0.22, dark);
+    B.box(0, 2.6, -4.7, 1.9, 0.1, 0.7, white);
+    B.cyl(0, 3.6, 0, 0.3, 0.5, dark);
+    return B.geometry();
+  }
+
+  modelJet() {
+    const B = this.makeBuilder();
+    this.addPlane(B, 0, 0, 'z', 1, '#F2F4F8', '#E0522F', true, true);
+    const geo = B.geometry();
+    geo.translate(0, -this.w.SLAB, 0);
+    return geo;
+  }
+
+  addPlane(B, x, z, axis, dir, body, tail, big, noBulb) {
+    const k = big ? 1 : 0.8, y0 = this.w.SLAB;
+    // u = lateral, v = along the fuselage (nose at +v*dir)
+    const W = (u, v) => axis === 'z' ? [x + u, z + v * dir] : [x + v * dir, z + u];
+    const box = (u, y, v, su, sy, sv, c) => { const p = W(u, v); axis === 'z' ? B.box(p[0], y0 + y, p[1], su, sy, sv, c) : B.box(p[0], y0 + y, p[1], sv, sy, su, c); };
+    const sph = (u, y, v, su, sy, sv, c) => { const p = W(u, v); axis === 'z' ? B.sph(p[0], y0 + y, p[1], su, sy, sv, c, 'ico') : B.sph(p[0], y0 + y, p[1], sv, sy, su, c, 'ico'); };
+    const cyl = (u, y, v, d, len, c) => { const p = W(u, v); axis === 'z' ? B.cylZ(p[0], y0 + y, p[1], d, len, d, c) : B.cylX(p[0], y0 + y, p[1], d, len, c); };
+    const L = 32 * k;
+    cyl(0, 3.6 * k, 0, 4.2 * k, L, body);                                  // fuselage
+    sph(0, 3.6 * k, L / 2, 4.2 * k, 4.2 * k, 5 * k, body);                 // nose
+    sph(0, 3.9 * k, L / 2 + 0.9 * k, 2.4 * k, 1.5 * k, 2.6 * k, '#2A3A48'); // cockpit glass
+    sph(0, 4.2 * k, -L / 2 - 1 * k, 3.2 * k, 3.8 * k, 9 * k, body);        // tail taper
+    box(0, 3.1 * k, 0, 4.3 * k, 0.5 * k, L * 0.8, tail);                   // belly stripe
+    for (const sg of [-1, 1]) {
+      box(sg * 2.12 * k, 4.2 * k, 0, 0.1, 0.5 * k, L * 0.7, '#1E2A35');    // windows
+      // wings stepped back
+      box(sg * 5 * k, 2.7 * k, -1 * k, 7 * k, 0.4 * k, 6 * k, '#E4E8EE');
+      box(sg * 10.5 * k, 2.8 * k, -4 * k, 6 * k, 0.35 * k, 4.4 * k, '#E4E8EE');
+      box(sg * 15 * k, 3 * k, -6.5 * k, 3.4 * k, 0.3 * k, 3 * k, tail);
+      cyl(sg * 6.5 * k, 1.6 * k, 1.6 * k, 2 * k, 3.4 * k, '#C9CED6');       // engines
+      cyl(sg * 6.5 * k, 1.6 * k, 3.3 * k, 1.5 * k, 0.4 * k, '#3A3F47');
+      box(sg * 4.6 * k, 5.4 * k, -L / 2 + 1.5 * k, 6 * k, 0.3 * k, 3.4 * k, '#E4E8EE'); // stabilizers
+    }
+    box(0, 8 * k, -L / 2 + 1.2 * k, 0.5 * k, 6.5 * k, 5.6 * k, tail);        // fin
+    box(0, 11.4 * k, -L / 2 + 0.6 * k, 0.55 * k, 0.5 * k, 3.4 * k, '#F4F0E6');
+    // wheels
+    for (const [u, v] of [[0, L / 2 - 3 * k], [-2 * k, -2 * k], [2 * k, -2 * k]]) { const p = W(u, v); B.sph(p[0], y0 + 0.7, p[1], 1.2, 1.4, 1.2, '#16181C'); }
+    const bp = W(0, -L / 2 + 0.5 * k); if (!noBulb) this.bulbs.sph(bp[0], y0 + 13.6 * k, bp[1], 0.5, 0.5, 0.5, '#FF4D4D', 'ico');
+  }
+
+  buildAirfieldBlock(B, x0, z0, bi, bj) {
+    const S = this.w.S, SLAB = this.w.SLAB, h = (k) => this.hash(bi, bj, k);
+    const cx = x0 + S / 2, cz = z0 + S / 2, y = SLAB + 0.03;
+    const white = '#F4F0E6', yellow = '#F2C230';
+    const liveries = [['#F2F4F8', '#3A4BA8'], ['#F2F4F8', '#E0522F'], ['#F2F4F8', '#7B3FA0'], ['#E9EDF3', '#1F9E6B']];
+    if (bj === 0) {
+      B.box(cx, y, cz, S, 0.06, 24, '#2F3136');                       // runway
+      for (let x = x0 + 2; x < x0 + S - 1; x += 6) B.box(x, y + 0.04, cz, 3, 0.03, 0.6, white);
+      for (const sg of [-1, 1]) {
+        B.box(cx, y + 0.04, cz + sg * 11.5, S, 0.03, 0.4, white);
+        for (let x = x0 + 3; x < x0 + S; x += 8) this.bulbs.sph(x, SLAB + 0.25, cz + sg * 12.5, 0.45, 0.45, 0.45, sg > 0 ? '#FFFFFF' : '#9FE7FF', 'ico');
+      }
+      if (bi % 3 === 1) for (let k = -4; k <= 4; k++) if (k) B.box(x0 + 4, y + 0.04, cz + k * 2.3, 6, 0.03, 0.9, white);
+    } else if (bj === 1) {
+      B.box(cx, y, cz, S, 0.06, 14, '#3D4046');                       // taxiway
+      B.box(cx, y + 0.04, cz, S, 0.03, 0.35, yellow);
+      for (let x = x0 + 3; x < x0 + S; x += 7) { this.bulbs.sph(x, SLAB + 0.2, cz - 7.5, 0.35, 0.35, 0.35, '#4DA3FF', 'ico'); this.bulbs.sph(x, SLAB + 0.2, cz + 7.5, 0.35, 0.35, 0.35, '#4DA3FF', 'ico'); }
+      if (h(1) > 0.5) { const l = liveries[Math.floor(h(2) * 4)]; this.addPlane(B, cx, cz, 'x', h(3) > 0.5 ? 1 : -1, l[0], l[1], false); }
+    } else {
+      B.box(cx, y, cz, S - 2, 0.06, S - 2, '#8D9097');                // apron
+      for (const dx of [-10, 10]) B.box(cx + dx, y + 0.04, cz, 0.35, 0.03, S - 4, yellow);
+      const l1 = liveries[(bi + bj) % 4], l2 = liveries[(bi + bj + 2) % 4];
+      this.addPlane(B, cx - 10.5, cz, 'z', 1, l1[0], l1[1], true);
+      if (h(4) > 0.25) this.addPlane(B, cx + 10.5, cz + 1, 'z', -1, l2[0], l2[1], true);
+      for (let m = 0; m < 3; m++) {                                      // ground vehicles
+        const gx = x0 + 5 + h(10 + m) * (S - 10), gz = z0 + 5 + h(20 + m) * (S - 10);
+        B.box(gx, SLAB + 0.8, gz, 2.4, 1.2, 1.4, ['#F2C230', '#E0522F', '#F4F0E6'][m]);
+        B.box(gx, SLAB + 1.7, gz - 0.2, 1.4, 0.6, 1.1, '#22303B');
+      }
+    }
+  }
+
+  buildTerminal(B, cx, cz, bi) {
+    const y0 = this.w.SLAB, S = this.w.S;
+    const wht = '#F1F3F6', glass = '#2C4A62', steel = '#9AA1AE', accent = '#E5533D', teal = '#1FA6B8';
+    const main = bi === 4;
+    const len = main ? S - 3 : S - 8, wid = main ? 30 : 18, hgt = main ? 12 : 8;
+    B.box(cx, y0 + 0.1, cz, S - 2, 0.2, S - 2, '#B8BEC7');
+    // glass facade and body
+    B.box(cx, y0 + hgt / 2, cz - 2, len, hgt, wid, '#DDE4EC');
+    B.box(cx, y0 + hgt * 0.45, cz + wid / 2 - 1.8, len - 1, hgt * 0.8, 0.5, glass);
+    B.box(cx, y0 + hgt * 0.45, cz - wid / 2 - 2.2, len - 1, hgt * 0.8, 0.5, glass);
+    // curved roof, thin ribs
+    B.cylX(cx, y0 + hgt, cz - 2, hgt * 0.9, len + 1, wht);
+    B.box(cx, y0 + hgt * 1.0, cz - 2, len + 1, 0.4, wid + 3, wht);
+    for (let r = -4; r <= 4; r++) B.box(cx + r * len / 9, y0 + hgt + 0.2, cz - 2, 0.5, 0.5, wid + 3.2, steel);
+    // entrance canopy and columns
+    B.box(cx, y0 + hgt * 0.78, cz + wid / 2 + 3.5, len - 4, 0.6, 7, wht);
+    B.box(cx, y0 + hgt * 0.78 + 0.45, cz + wid / 2 + 3.5, len - 4, 0.3, 7.2, main ? teal : accent);
+    for (let k = -3; k <= 3; k++) B.cyl(cx + k * (len - 6) / 6, y0 + hgt * 0.39, cz + wid / 2 + 6.5, 0.8, hgt * 0.78, steel);
+    // airside jet bridges
+    if (bi !== 4) for (let k = -1; k <= 1; k += 2) { B.box(cx + k * 6, y0 + 3, cz - wid / 2 - 6, 2, 2, 7, '#C9CED6'); B.sph(cx + k * 6, y0 + 3, cz - wid / 2 - 9.5, 3.2, 3, 2.6, '#E4E8EE'); }
+    if (main) {
+      B.box(cx, y0 + hgt + 2.4, cz + wid / 2 + 1, 14, 3.2, 0.5, accent);
+      this.bulbs.sph(cx, y0 + hgt + 2.4, cz + wid / 2 + 1.5, 0.6, 0.6, 0.6, '#FFE9A8', 'ico');
+    }
+  }
+
+  buildAtc(B, cx, cz) {
+    const y0 = this.w.SLAB, S = this.w.S;
+    B.box(cx, y0 + 0.1, cz, S - 2, 0.2, S - 2, '#B8BEC7');
+    B.box(cx, y0 + 3, cz, 22, 6, 18, '#E6EAF0');                         // base building
+    B.box(cx, y0 + 6.2, cz, 23, 0.5, 19, '#9AA1AE');
+    B.cyl(cx, y0 + 38, cz, 6, 64, '#F1F3F6');                            // shaft
+    for (let k = 0; k < 4; k++) B.cyl(cx, y0 + 12 + k * 14, cz, 6.4, 0.6, '#9AA1AE');
+    B.part('tcyl', cx, y0 + 73, cz, 13, 7, 13, '#E6EAF0');               // cab flare
+    B.cyl(cx, y0 + 75.5, cz, 13.4, 4.6, '#1B2A38');                      // glass cab
+    B.cyl(cx, y0 + 78.4, cz, 14.5, 0.9, '#F1F3F6');                      // roof rim
+    B.cyl(cx, y0 + 83, cz, 0.5, 9, '#9AA1AE');                           // mast
+    this.bulbs.sph(cx, y0 + 87.6, cz, 1.1, 1.1, 1.1, '#FF4D4D', 'ico');
+    this.bulbs.sph(cx, y0 + 75.6, cz, 8, 1.2, 8, '#BFE7FF', 'ico');
+    for (const [x, z] of [[-6, -5], [6, -5], [6, 5], [-6, 5]]) B.cyl(cx + x, y0 + 8, cz + z, 0.5, 4, '#9AA1AE');
+  }
+
+  buildForestBlock(B, x0, z0, bi, bj) {
+    const S = this.w.S, SLAB = this.w.SLAB, h = (k) => this.hash(bi, bj, k);
+    const hillG = ['#5E9F45', '#4F9040', '#6BAE4C'];
+    const leaf = ['#2F6B34', '#3F8A3F', '#58AA48', '#7DBE4E', '#2A5E3A'];
+    const cx = x0 + S / 2, cz = z0 + S / 2;
+    // a rolling hill in many blocks
+    const hill = h(1) > 0.35;
+    let hx = cx, hz = cz, hr = 0, hh = 0;
+    if (hill) {
+      hr = 15 + h(2) * 6; hh = 9 + h(3) * 12; hx = cx + (h(4) - 0.5) * 6; hz = cz + (h(5) - 0.5) * 6;
+      B.sph(hx, SLAB + hh * 0.2, hz, hr * 2, hh, hr * 2, hillG[0], 'ico');
+      B.sph(hx + hr * 0.3, SLAB + hh * 0.15, hz - hr * 0.2, hr * 1.4, hh * 0.8, hr * 1.5, hillG[1], 'ico');
+      B.sph(hx - hr * 0.35, SLAB + hh * 0.1, hz + hr * 0.3, hr * 1.2, hh * 0.65, hr * 1.2, hillG[2], 'ico');
+    }
+    // boulders (orange Deccan rock)
+    const oc = ['#D9843F', '#C9702F', '#E5A05A'];
+    for (let m = 0; m < 3; m++) {
+      if (h(10 + m) > 0.6) continue;
+      const x = x0 + 4 + h(20 + m) * (S - 8), z = z0 + 4 + h(30 + m) * (S - 8), a = h(40 + m);
+      B.sph(x, SLAB + 1.4 + a, z, 3 + a * 3, 2.6 + a * 2, 3 + a * 2.5, oc[m % 3], 'ico');
+    }
+    // dense trees: round, pine and tall
+    const nt = 14 + Math.floor(h(50) * 10);
+    for (let m = 0; m < nt; m++) {
+      const x = x0 + 2.5 + h(60 + m) * (S - 5), z = z0 + 2.5 + h(90 + m) * (S - 5), a = h(120 + m);
+      let y0 = SLAB;
+      if (hill) {
+        const d = Math.hypot(x - hx, z - hz);
+        if (d < hr * 0.9) y0 = SLAB + hh * 0.45 * (1 - d / (hr * 0.9));
+      }
+      if (a < 0.4) {
+        B.cyl(x, y0 + 1.5, z, 0.5, 3, '#6B4A2E');
+        B.sph(x, y0 + 4.6, z, 4 + a * 3, 4.2 + a * 2, 4 + a * 3, leaf[m % 5], 'ico');
+        B.sph(x + 0.6, y0 + 6.2, z - 0.4, 2.8, 2.6, 2.8, leaf[(m + 2) % 5], 'ico');
+      } else if (a < 0.8) {
+        B.cyl(x, y0 + 0.9, z, 0.5, 1.8, '#5A3F28');
+        B.part('cone', x, y0 + 3.2, z, 4.4, 3.2, 4.4, '#2C6A3A');
+        B.part('cone', x, y0 + 5.2, z, 3.5, 3.0, 3.5, '#2F7440');
+        B.part('cone', x, y0 + 7.0, z, 2.4, 2.8, 2.4, '#36804A');
+      } else {
+        for (let k = 0; k < 3; k++) B.sph(x, y0 + 2.4 + k * 2.4, z, 3.2 - k * 0.6, 3.0, 3.2 - k * 0.6, leaf[(m + k + 1) % 5], 'ico');
+      }
+    }
+    // undergrowth and a fallen log
+    for (let m = 0; m < 5; m++) B.sph(x0 + 3 + h(150 + m) * (S - 6), SLAB + 0.5, z0 + 3 + h(160 + m) * (S - 6), 1.8, 1.0, 1.8, leaf[(m + 1) % 5], 'ico');
+    if (h(170) > 0.6) B.cylZ(x0 + 8 + h(171) * 20, SLAB + 0.5, z0 + 8 + h(172) * 20, 0.9, 5, 0.9, '#6B4A2E');
+  }
+
+  buildHills() {
+    const T = THREE, w = this.w, WORLD = w.WORLD, B = this.makeBuilder();
+    const cx = WORLD / 2, cz = WORLD / 2;
+    const cols = ['#6BA84C', '#5E9A45', '#78B456', '#4F8E40'];
+    const n = 34;
+    for (let k = 0; k < n; k++) {
+      const a = (k / n) * Math.PI * 2 + this.hash(k, 3, 9) * 0.2;
+      const r = WORLD * 0.5 + 150 + this.hash(k, 4, 9) * 120;
+      const x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r;
+      const hw = 150 + this.hash(k, 5, 9) * 140, hh = 55 + this.hash(k, 6, 9) * 70;
+      B.sph(x, hh * 0.15, z, hw, hh, hw * 0.9, cols[k % 4], 'ico');
+      B.sph(x + hw * 0.2, hh * 0.1, z - hw * 0.2, hw * 0.6, hh * 0.7, hw * 0.6, cols[(k + 1) % 4], 'ico');
+    }
+    const m = new T.Mesh(B.geometry(), this.matV);
+    this.scene.add(m);
+  }
+
+  buildCanyonBlock(B, x0, z0, bi, bj) {
+    const S = this.w.S, SLAB = this.w.SLAB, h = (k) => this.hash(bi, bj, k);
+    const oc = ['#E58B3F', '#D9742F', '#F0A055', '#C9652A', '#EB9A4C'];
+    const gr = ['#8CC63F', '#A4D44A', '#78B83A', '#B5DE55'];
+    // orange boulder clusters
+    const nr = 4 + Math.floor(h(1) * 4);
+    for (let m = 0; m < nr; m++) {
+      const x = x0 + 5 + h(10 + m) * (S - 10), z = z0 + 5 + h(30 + m) * (S - 10), a = h(50 + m);
+      const big = 5 + a * 7, hh = 3 + a * 7;
+      B.sph(x, SLAB + hh * 0.35, z, big, hh, big * (0.8 + h(70 + m) * 0.4), oc[m % 5], 'ico');
+      if (a > 0.4) B.sph(x + big * 0.35, SLAB + hh * 0.9, z - 1, big * 0.6, hh * 0.7, big * 0.55, oc[(m + 2) % 5], 'ico');
+      B.sph(x + big * 0.7, SLAB + 0.8, z + big * 0.5, 1.8 + a * 1.4, 1.5 + a, 1.8 + a, oc[(m + 1) % 5], 'ico');
+    }
+    // white stone outcrops
+    if (h(90) > 0.45) {
+      const x = x0 + 8 + h(91) * (S - 16), z = z0 + 8 + h(92) * (S - 16);
+      B.sph(x, SLAB + 3, z, 6, 7, 5, '#EDE9DD', 'ico');
+      B.sph(x + 2.5, SLAB + 2, z + 2, 4, 4.5, 3.5, '#F6F3EA', 'ico');
+    }
+    // lime low-poly trees: single, or stacked tall ones
+    const nt = 6 + Math.floor(h(100) * 6);
+    for (let m = 0; m < nt; m++) {
+      const x = x0 + 3 + h(110 + m) * (S - 6), z = z0 + 3 + h(130 + m) * (S - 6), a = h(150 + m);
+      const c = gr[m % 4];
+      if (a > 0.55) {
+        for (let k = 0; k < 3; k++) B.sph(x, SLAB + 2.6 + k * 2.6, z, 3.4 - k * 0.5, 3.2, 3.4 - k * 0.5, gr[(m + k) % 4], 'ico');
+      } else {
+        B.cyl(x, SLAB + 0.8, z, 0.4, 1.6, '#8A5A2E');
+        B.sph(x, SLAB + 3.3, z, 3.6 + a * 2, 3.8 + a * 2, 3.6 + a * 2, c, 'ico');
+      }
+    }
+  }
+
+  buildBridgeGirder() {
+    const T = THREE, w = this.w, b = w.bridge, HALF = w.HALF;
+    const B = this.makeBuilder();
+    const zc = b.z, e = HALF - 0.4, len = b.x1 - b.x0, mid = (b.x0 + b.x1) / 2;
+    const rail = '#E8873A', railD = '#C96A27', white = '#F2EEE2';
+    for (const sg of [-1, 1]) {
+      const z = zc + sg * e;
+      B.box(mid, 0.9, z, len, 1.8, 1.0, railD);          // deck edge beam
+      B.box(mid, 2.5, z, len, 0.3, 0.5, rail);           // top rail
+      B.box(mid, 1.6, z, len, 0.25, 0.4, rail);          // mid rail
+      for (let x = b.x0 + 2; x < b.x1; x += 4) B.box(x, 1.8, z, 0.35, 1.7, 0.35, rail);
+    }
+    // white stone abutments at both ends with an arch gap
+    for (const [ax, dir] of [[b.x0, -1], [b.x1, 1]]) {
+      for (const sg of [-1, 1]) {
+        const z = zc + sg * (e + 3.2);
+        B.sph(ax, 4, z, 9, 8, 7, white, 'ico');
+        B.sph(ax + dir * 3, 2.2, z + sg * 1.5, 6, 5, 5, '#E4DFD0', 'ico');
+        B.box(ax, 8.2, z, 4.5, 2.2, 4.5, '#F8F6EE');
+      }
+    }
+    // orange stone piers rising through the gorge water
+    for (const px of [b.x0 + len * 0.33, b.x0 + len * 0.66]) for (const sg of [-1, 1]) {
+      B.sph(px, 1.2, zc + sg * (e + 1.8), 4.5, 3, 3.5, '#D9742F', 'ico');
+    }
+    const m = new T.Mesh(B.geometry(), this.matV);
+    m.castShadow = true;
+    this.scene.add(m);
+  }
+
   buildBridge() {
+    if (this.w.bridge.style === 'girder') return this.buildBridgeGirder();
     const T = THREE, w = this.w, b = w.bridge, HALF = w.HALF;
     const B = this.makeBuilder();
     const zc = b.z, xc = b.x, white = '#F2F4F7', steel = '#C9D1DA', H = 62;
@@ -1772,7 +2193,7 @@ class Component extends DCLogic {
         const x = i * CELL + HALF - 0.6;
         const z1 = j * CELL + 6, z2 = (j + 1) * CELL - 6;
         const zc = this.zoneInfo(i * CELL, (j + 0.5) * CELL).kind;
-        if (zc === 'tower' || zc === 'rich' || zc === 'campus' || zc === 'expo') continue;
+        if (zc === 'tower' || zc === 'rich' || zc === 'campus' || zc === 'expo' || zc === 'canyon' || zc === 'forest' || zc === 'airfield') continue;
         if (this.inLake(x, (z1 + z2) / 2, 4)) continue;
         poleAt(x, z1); poleAt(x, z2);
         wire(x, z1, x, z2);
@@ -1797,9 +2218,18 @@ class Component extends DCLogic {
   }
 
   /* ---------- vehicles and signals ---------- */
+  placeOnRunway() {
+    const g = this.g, w = this.w;
+    Object.assign(g.p, { x: w.CELL * 1.1, z: w.HALF + w.S / 2, a: 0, vx: 0, vz: 0, steer: 0 });
+    g.alt = 0; g.fz = 0; g.cam.a = 0;
+  }
+
   setVehicle(i) {
+    const wasPlane = !!(this.V && this.V.plane && !this.V.heli);
     this.vi = i;
     this.V = this.VEH[i];
+    if (this.g) { this.g.alt = 0; this.g.fz = 0; }
+    this.setState({ flying: !!this.V.plane });
     if (this.g && this.g.onFoot) {
       if (this.g.parked) { this.scene.remove(this.g.parked.mesh); this.g.parked = null; }
       this.g.onFoot = false;
@@ -1812,6 +2242,9 @@ class Component extends DCLogic {
     this.g.p.r = this.V.r;
     this.g.p.vx = 0;
     this.g.p.vz = 0;
+    if (this.V.heli) { /* lift off from where you are */ }
+    else if (this.V.plane) { if (this.place.key === 'airport') this.placeOnRunway(); }
+    else if (wasPlane) { const w = this.w; Object.assign(this.g.p, { x: this.place.sp[0] * w.CELL, z: this.place.sp[1] * w.CELL, a: 0, steer: 0 }); this.g.cam.a = 0; }
   }
 
   buildSignals() {
@@ -1828,14 +2261,15 @@ class Component extends DCLogic {
     let n = 0;
     for (const s of w.inter) {
       const i = Math.round(s.x / CELL), j = Math.round(s.z / CELL);
-      const sig = { i, j, x: s.x, z: s.z, off: this.hash(i, j, 77) * 40, sa: 'G', sb: 'R', painted: false, base: n * 12 };
+      const real = (i + 2 * j) % 3 === 0;
+      const sig = { i, j, x: s.x, z: s.z, off: this.hash(i, j, 77) * 40, sa: 'G', sb: 'R', painted: !real, base: n * 12, real };
       const hs = [
         [s.x - HALF - 1, s.z - HALF - 1, -1, 0],
         [s.x + HALF + 1, s.z + HALF + 1, 1, 0],
         [s.x + HALF + 1, s.z - HALF - 1, 0, -1],
         [s.x - HALF - 1, s.z + HALF + 1, 0, 1]
       ];
-      hs.forEach((h, k) => {
+      if (real) hs.forEach((h, k) => {
         const px = h[0], pz = h[1], fx = h[2], fz = h[3];
         B.box(px, SLAB + 3.9, pz, 0.3, 7.8, 0.3, '#4A4F57');
         const hy = SLAB + 6.2;
@@ -1846,15 +2280,17 @@ class Component extends DCLogic {
           inst.setColorAt(n * 12 + k * 3 + l, dim);
         }
       });
-      // stop lines
-      B.box(s.x - HALF - 3.4, 0.04, s.z - 5.5, 0.5, 0.05, 10, '#F4F0E6');
-      B.box(s.x + HALF + 3.4, 0.04, s.z + 5.5, 0.5, 0.05, 10, '#F4F0E6');
-      B.box(s.x + 5.5, 0.04, s.z - HALF - 3.4, 10, 0.05, 0.5, '#F4F0E6');
-      B.box(s.x - 5.5, 0.04, s.z + HALF + 3.4, 10, 0.05, 0.5, '#F4F0E6');
+      if (real) {
+        B.box(s.x - HALF - 3.4, 0.04, s.z - 5.5, 0.5, 0.05, 10, '#F4F0E6');
+        B.box(s.x + HALF + 3.4, 0.04, s.z + 5.5, 0.5, 0.05, 10, '#F4F0E6');
+        B.box(s.x + 5.5, 0.04, s.z - HALF - 3.4, 10, 0.05, 0.5, '#F4F0E6');
+        B.box(s.x - 5.5, 0.04, s.z + HALF + 3.4, 10, 0.05, 0.5, '#F4F0E6');
+        n++;
+      }
       w.sigs.push(sig);
       w.sigMap[i * 20 + j] = sig;
-      n++;
     }
+    inst.count = n * 12;
     const mesh = new T.Mesh(B.geometry(), this.matV);
     mesh.castShadow = true;
     this.scene.add(mesh);
@@ -2321,12 +2757,15 @@ class Component extends DCLogic {
       } else if (a.state === 'wait') {
         a.wt += dt;
         const sg = w.sigMap[a.node.i * 20 + a.node.j];
-        const onX = a.axis === 'x';
-        const red = onX ? sg.sb === 'R' : sg.sa === 'R';
-        const tt = onX ? sg.tb : sg.ta;
-        const need = Math.hypot(a.tx - a.x, a.tz - a.z) / a.crossSpeed + 1.5;
-        if (red && (40 - tt) >= need) a.state = 'cross';
-        else if (a.wt > 90) { a.state = 'idle'; a.t = 1; }
+        if (!sg.real) { if (a.wt > 1.2) a.state = 'cross'; }
+        else {
+          const onX = a.axis === 'x';
+          const red = onX ? sg.sb === 'R' : sg.sa === 'R';
+          const tt = onX ? sg.tb : sg.ta;
+          const need = Math.hypot(a.tx - a.x, a.tz - a.z) / a.crossSpeed + 1.5;
+          if (red && (40 - tt) >= need) a.state = 'cross';
+          else if (a.wt > 90) { a.state = 'idle'; a.t = 1; }
+        }
       }
       if ((a.state === 'walk' || a.state === 'cross') && a.hurt <= 0) {
         const spd = a.state === 'cross' ? a.crossSpeed : a.speed;
@@ -2402,12 +2841,14 @@ class Component extends DCLogic {
     if (x !== undefined) { p.x = x; p.z = z; p.a = a; }
     p.r = this.V.r; p.vx = 0; p.vz = 0;
     if (this.playerBody && this.vGeo) this.playerBody.geometry = this.vGeo[i];
+    g.alt = 0; g.fz = 0;
     this.audioVehicle();
-    this.setState({ onFoot: false });
+    this.setState({ onFoot: false, flying: !!this.V.plane });
   }
 
   exitVehicle() {
     const g = this.g, p = g.p;
+    if (this.V.plane && g.alt > 0.5) { this.say('Land first!'); return; }
     if (Math.hypot(p.vx, p.vz) > 7) { this.say('Slow down to get out!'); return; }
     if (g.parked) this.scene.remove(g.parked.mesh);
     const mesh = new THREE.Mesh(this.vGeo[this.vi], this.matCar);
@@ -2424,7 +2865,7 @@ class Component extends DCLogic {
     this.avatar.g.visible = true;
     this.horn(false);
     this.say('On foot: E enter a car, F punch, Shift run');
-    this.setState({ onFoot: true });
+    this.setState({ onFoot: true, flying: false });
   }
 
   nearVehicle() {
@@ -2560,7 +3001,7 @@ class Component extends DCLogic {
     if (stars > 0) {
       if (nearest > 70) g.evade += dt; else g.evade = 0;
       if (g.evade > 3) g.heat = Math.max(0, g.heat - dt * 0.13);
-      if (nearest < (g.onFoot ? 12 : 7) && Math.hypot(p.vx, p.vz) < 5) g.bust += dt; else g.bust = Math.max(0, g.bust - dt * 1.5);
+      if (nearest < (g.onFoot ? 12 : 7) && Math.hypot(p.vx, p.vz) < 5 && !this.V.plane) g.bust += dt; else g.bust = Math.max(0, g.bust - dt * 1.5);
       if (g.bust > 2.2) this.busted();
     } else g.bust = 0;
     this.sirenUpdate();
@@ -2635,6 +3076,90 @@ class Component extends DCLogic {
     src.start(t, Math.random(), 0.12);
   }
 
+  heliMove(dt) {
+    const g = this.g, p = g.p, K = this.keys, V = this.V, w = this.w;
+    let sp = Math.hypot(p.vx, p.vz);
+    sp += (K.up ? V.acc : (K.down ? -V.brk : -V.fr)) * dt;
+    sp = Math.max(0, Math.min(V.max, sp));
+    let turn = (K.right ? 1 : 0) - (K.left ? 1 : 0);
+    if (this.tiltOn && !K.left && !K.right && this.tiltVal) turn = this.tiltVal;
+    p.steer += (turn - p.steer) * (1 - Math.exp(-5 * dt));
+    p.a += turn * 1.3 * dt;
+    const tv = K.brake ? 9 : (K.run ? -9 : 0);
+    g.fz += (tv - g.fz) * (1 - Math.exp(-3 * dt));
+    g.alt += g.fz * dt;
+    if (g.alt <= 0) { if (g.fz < -7) g.shake = 0.8; g.alt = 0; g.fz = 0; }
+    g.alt = Math.min(g.alt, 300);
+    p.vx = Math.cos(p.a) * sp; p.vz = Math.sin(p.a) * sp;
+    p.x += p.vx * dt; p.z += p.vz * dt;
+    const onField = this.place.key === 'airport' && p.z < 4 * w.CELL - w.HALF;
+    if (!onField && g.alt < 40) {
+      for (const s of w.solids) {
+        const qx = Math.max(s.x, Math.min(p.x, s.x + s.w)), qz = Math.max(s.z, Math.min(p.z, s.z + s.d));
+        const dx = p.x - qx, dz = p.z - qz, d = Math.hypot(dx, dz);
+        if (d < p.r) {
+          if (d > 0.001) { p.x += dx / d * (p.r - d); p.z += dz / d * (p.r - d); }
+          else { p.x -= p.vx * dt * 2; p.z -= p.vz * dt * 2; }
+          sp *= 0.5; g.shake = Math.max(g.shake, 0.5);
+        }
+      }
+    }
+    const lo = -150, hi = w.WORLD + 150;
+    if (p.x < lo || p.x > hi || p.z < lo || p.z > hi) {
+      p.x = Math.max(lo, Math.min(hi, p.x)); p.z = Math.max(lo, Math.min(hi, p.z));
+      p.a = Math.atan2(w.WORLD / 2 - p.z, w.WORLD / 2 - p.x);
+    }
+    return sp;
+  }
+
+  flyMove(dt) {
+    const g = this.g, p = g.p, K = this.keys, V = this.V, w = this.w;
+    if (V.heli) return this.heliMove(dt);
+    let sp = Math.hypot(p.vx, p.vz);
+    sp += (K.up ? V.acc : (K.down ? -V.brk : -V.fr)) * dt;
+    sp = Math.max(0, Math.min(V.max, sp));
+    let turn = (K.right ? 1 : 0) - (K.left ? 1 : 0);
+    if (this.tiltOn && !K.left && !K.right && this.tiltVal) turn = this.tiltVal;
+    p.steer += (turn - p.steer) * (1 - Math.exp(-5 * dt));
+    const air = g.alt > 0.3;
+    p.a += turn * (air ? 0.6 * (0.3 + sp / V.max) : 0.7 * Math.min(1, sp / 12)) * dt;
+    let tv;
+    if (K.brake && sp > 28) tv = Math.min(15, (sp - 24) * 0.55);
+    else if (K.run && air) tv = -14;
+    else if (air) tv = sp < 26 ? -(26 - sp) * 0.7 - 1.5 : 0;
+    else tv = 0;
+    g.fz += (tv - g.fz) * (1 - Math.exp(-2.5 * dt));
+    g.alt += g.fz * dt;
+    if (g.alt <= 0) {
+      if (g.fz < -9 && sp > 45) { g.shake = 1.2; this.say('Hard landing!'); }
+      g.alt = 0; g.fz = 0;
+    }
+    g.alt = Math.min(g.alt, 400);
+    p.vx = Math.cos(p.a) * sp; p.vz = Math.sin(p.a) * sp;
+    p.x += p.vx * dt; p.z += p.vz * dt;
+    const C = w.CELL, onField = this.place.key === 'airport' && p.z < 4 * C - w.HALF;
+    if (!onField && g.alt < 30) {
+      for (const s of w.solids) {
+        const qx = Math.max(s.x, Math.min(p.x, s.x + s.w)), qz = Math.max(s.z, Math.min(p.z, s.z + s.d));
+        if (Math.hypot(p.x - qx, p.z - qz) < 4.5) {
+          const fine = Math.min(g.score, 100);
+          g.score -= fine;
+          this.say('Crashed! Fined ₹' + fine);
+          g.toast.t = 4; g.shake = 2;
+          this.placeOnRunway();
+          sp = 0;
+          break;
+        }
+      }
+    }
+    const lo = -150, hi = w.WORLD + 150;
+    if (p.x < lo || p.x > hi || p.z < lo || p.z > hi) {
+      p.x = Math.max(lo, Math.min(hi, p.x)); p.z = Math.max(lo, Math.min(hi, p.z));
+      p.a = Math.atan2(w.WORLD / 2 - p.z, w.WORLD / 2 - p.x);
+    }
+    return sp;
+  }
+
   footMove(dt) {
     const g = this.g, p = g.p, K = this.keys, w = this.w, F = this.FOOT;
     let turn = (K.right ? 1 : 0) - (K.left ? 1 : 0);
@@ -2705,6 +3230,8 @@ class Component extends DCLogic {
     const g = this.g, w = this.w, K = this.keys;
     Object.assign(g.p, { x: this.place.sp[0] * w.CELL, z: this.place.sp[1] * w.CELL, a: 0, vx: 0, vz: 0, steer: 0 });
     g.cam.a = 0;
+    g.alt = 0; g.fz = 0;
+    if (this.V.plane) this.placeOnRunway();
     g.score = 0;
     g.deliveries = 0;
     g.hour = this.place.hour;
@@ -2791,7 +3318,7 @@ class Component extends DCLogic {
   }
 
   audioVehicle() {
-    this.alb = this.vi;
+    this.alb = this.vi % this.ALBUMS.length;
     this.trk = 0;
     const au = this.au;
     if (!au) return;
@@ -3051,7 +3578,7 @@ class Component extends DCLogic {
       const sa = ta < 16 ? 'G' : ta < 19 ? 'Y' : 'R';
       const sb = tb < 16 ? 'G' : tb < 19 ? 'Y' : 'R';
       sg.ta = ta; sg.tb = tb;
-      if (!sg.painted || sa !== sg.sa || sb !== sg.sb) { sg.sa = sa; sg.sb = sb; sg.painted = true; this.paintSig(sg); }
+      if (sg.real && (!sg.painted || sa !== sg.sa || sb !== sg.sb)) { sg.sa = sa; sg.sb = sb; sg.painted = true; this.paintSig(sg); }
     }
     this.stepPeople(dt);
     this.audioUpdate(dt);
@@ -3065,7 +3592,7 @@ class Component extends DCLogic {
       let sp = c.sp;
       if (Math.hypot(p.x - c.x, p.z - c.z) < c.rad + p.r + 3.5) sp = 0;
       const sig = w.sigMap[c.ti * 20 + c.tj];
-      if (sig && c.mode !== 'chase') {
+      if (sig && sig.real && c.mode !== 'chase') {
         const sd = Math.abs(c.ti * CELL - c.cx) + Math.abs(c.tj * CELL - c.cz);
         const stop = w.HALF + 3.6 + c.hl;
         const stt = c.dz === 0 ? sig.sa : sig.sb;
@@ -3112,7 +3639,7 @@ class Component extends DCLogic {
 
     let vf = 0;
     if (this.started) {
-      if (g.onFoot) { vf = this.footMove(dt); } else {
+      if (g.onFoot) { vf = this.footMove(dt); } else if (this.V.plane) { vf = this.flyMove(dt); } else {
       const fx = Math.cos(p.a), fz = Math.sin(p.a), rx = -fz, rz = fx;
       vf = p.vx * fx + p.vz * fz;
       let vl = p.vx * rx + p.vz * rz;
@@ -3186,7 +3713,7 @@ class Component extends DCLogic {
       const ii = Math.round(p.x / CELL), jj = Math.round(p.z / CELL);
       const sgn = w.sigMap[ii * 20 + jj];
       let ikey = -1;
-      if (sgn && Math.abs(p.x - sgn.x) < w.HALF && Math.abs(p.z - sgn.z) < w.HALF) ikey = ii * 20 + jj;
+      if (sgn && sgn.real && Math.abs(p.x - sgn.x) < w.HALF && Math.abs(p.z - sgn.z) < w.HALF) ikey = ii * 20 + jj;
       if (ikey !== g.inKey) {
         if (ikey !== -1) {
           const spd2 = Math.hypot(p.vx, p.vz);
@@ -3228,8 +3755,10 @@ class Component extends DCLogic {
     // player mesh
     this.playerGroup.visible = !g.onFoot;
     if (g.onFoot) this.animAvatar(dt);
-    this.playerGroup.position.set(p.x, 0, p.z);
+    this.playerGroup.position.set(p.x, V.plane && !g.onFoot ? g.alt : 0, p.z);
     this.playerGroup.rotation.y = Math.PI / 2 - p.a;
+    this.playerBody.rotation.x = V.plane && !g.onFoot ? (V.heli ? Math.min(1, vf / V.max) * 0.2 : -Math.atan2(g.fz, Math.max(12, vf))) : 0;
+    if (this.rotor) { this.rotor.visible = !!(V.heli && !g.onFoot); this.rotor.rotation.y += dt * (g.alt > 0.1 || vf > 0.5 || this.keys.brake ? 38 : 12); }
     this.playerBody.rotation.z = -p.steer * Math.min(1, Math.abs(vf) / (V.max * 0.6)) * V.roll;
 
     // camera
@@ -3243,7 +3772,7 @@ class Component extends DCLogic {
     for (let tries = 0; tries < 6; tries++) {
       camx = p.x - Math.cos(ca) * dist; camz = p.z - Math.sin(ca) * dist;
       let hit = false;
-      for (const s of w.solids) {
+      if (!(V.plane && !g.onFoot)) for (const s of w.solids) {
         if (camx > s.x - 0.8 && camx < s.x + s.w + 0.8 && camz > s.z - 0.8 && camz < s.z + s.d + 0.8) { hit = true; break; }
       }
       if (!hit) break;
@@ -3251,8 +3780,9 @@ class Component extends DCLogic {
       if (dist < 3.5) { dist = 3.5; break; }
     }
     const sh = g.shake;
-    this.camera.position.set(camx + (Math.random() - 0.5) * sh, V.camH + (Math.random() - 0.5) * sh * 0.5, camz + (Math.random() - 0.5) * sh);
-    this.camera.lookAt(p.x + Math.cos(ca) * 7, V.camH * 0.35, p.z + Math.sin(ca) * 7);
+    const alt = V.plane && !g.onFoot ? g.alt : 0;
+    this.camera.position.set(camx + (Math.random() - 0.5) * sh, V.camH + alt * 0.9 + (Math.random() - 0.5) * sh * 0.5, camz + (Math.random() - 0.5) * sh);
+    this.camera.lookAt(p.x + Math.cos(ca) * 7, V.camH * 0.35 + alt, p.z + Math.sin(ca) * 7);
     const fov = 58 + Math.min(1, Math.abs(vf) / V.max) * 10;
     if (Math.abs(fov - this.camera.fov) > 0.3) { this.camera.fov = fov; this.camera.updateProjectionMatrix(); }
 
@@ -3341,6 +3871,8 @@ class Component extends DCLogic {
     else if (g.onFoot) {
       const nv = this.nearVehicle();
       pr = nv ? 'E · ' + (nv.kind === 'own' ? 'Get back in your ' + this.VEH[g.parked.vi].name : 'Take the ' + this.VEH[nv.car.vk].name) : 'F punch · Shift run · E vehicle';
+    } else if (this.V.plane) {
+      pr = g.alt > 0.5 ? 'Alt ' + Math.round(g.alt) + ' m · Space up · Shift down' : (this.V.heli ? 'Hold Space to lift off' : 'Hold ↑ to speed up, then Space to take off');
     } else if (st) pr = 'Lose the police to clear your stars';
     this.setText('hud-prompt', pr);
     const AL = this.ALBUMS[this.alb];
@@ -3365,7 +3897,7 @@ class Component extends DCLogic {
     cv.width = SZ; cv.height = SZ;
     const c = cv.getContext('2d');
     c.fillStyle = '#1b2236'; c.fillRect(0, 0, SZ, SZ);
-    const colors = { old: '#b08a5e', mid: '#9a8a70', rich: '#b9a98d', tower: '#5b7fa3', village: '#7f8a5a', garden: '#3f7d46', expo: '#4a4d57', campus: '#4c8a58' };
+    const colors = { old: '#b08a5e', mid: '#9a8a70', rich: '#b9a98d', tower: '#5b7fa3', village: '#7f8a5a', garden: '#3f7d46', canyon: '#8fb05a', forest: '#2f6b3a', airfield: '#6b6f76', expo: '#4a4d57', campus: '#4c8a58' };
     for (let bi = 0; bi < N; bi++) for (let bj = 0; bj < N; bj++) {
       if (this.isLakeBlock(bi, bj)) continue;
       const x0 = bi * CELL + HALF, z0 = bj * CELL + HALF;
@@ -3446,7 +3978,11 @@ class Component extends DCLogic {
       onFoot: !!this.state.onFoot,
       enterLabel: this.state.onFoot ? 'Enter' : 'Exit',
       enterDown: () => this.toggleEnter(),
-      punchDown: () => this.punch(),
+      actShow: !!this.state.onFoot || !!this.state.flying,
+      punchLabel: this.state.flying ? (this.VEH[this.vi].heli ? 'Up' : 'Climb') : 'Punch',
+      runLabel: this.state.flying ? (this.VEH[this.vi].heli ? 'Down' : 'Dive') : 'Run',
+      punchDown: () => { if (this.state.flying) K.brake = true; else this.punch(); },
+      punchUp: () => { if (this.state.flying) K.brake = false; },
       runDown: set('run', true), runUp: set('run', false),
       sfxLabel: this.state.sfx === false ? 'Sound: Off' : 'Sound: On',
       showTilt: !!this.state.tiltAvail,
@@ -3477,14 +4013,14 @@ class Component extends DCLogic {
       startStyle: 'background:' + P.ac + ';color:#0F1424;border:0;border-radius:999px;padding:16px 32px;font-weight:600;font-size:17px;font-family:Inter,sans-serif;min-height:48px;cursor:' + (busy ? 'wait' : 'pointer') + ';opacity:' + (busy ? '0.6' : '1'),
       startLabel: busy ? 'Building ' + P.short + '…' : (this.played ? 'Resume driving' : 'Start driving'),
       vehicleName: this.VEH[this.vi].name,
-      vehicles: this.VEH.map((v, i) => ({
+      vehicles: this.VEH.map((v, i) => (v.plane && !v.heli && this.placeKey !== 'airport') ? null : ({
         name: v.name,
         sub: v.sub,
         selected: this.vi === i,
         pick: () => { this.vi = i; this.setState({ vehicle: i }); if (this.ready) this.setVehicle(i); },
         style: 'cursor:pointer;min-height:64px;border-radius:16px;padding:10px 8px;font-family:Inter,sans-serif;' +
           (this.vi === i ? 'background:' + P.ac + ';color:#0F1424;border:1px solid ' + P.ac : 'background:#171C33;color:#F4EFE6;border:1px solid #3A4260')
-      })),
+      })).filter(Boolean),
       openMenu: () => {
         this.started = false;
         const K2 = this.keys;
